@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Escola Dominical</title>
+
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="cruz.png" alt="Cruz e Chama da Igreja Metodista">
+
+            <div>
+                <h1>Escola Dominical</h1>
+                <p>Igreja Metodista em São Roque</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="login-container">
+
+        <section class="login-card">
+
+            <p class="subtitulo">ÁREA RESTRITA</p>
+
+            <h2>Acesso administrativo</h2>
+
+            <p class="descricao">
+                Entre com seu e-mail e senha para acessar o sistema.
+            </p>
+
+            <form id="formLogin">
+
+                <label for="email">E-mail</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Digite seu e-mail"
+                    required
+                >
+
+                <label for="senha">Senha</label>
+                <input
+                    type="password"
+                    id="senha"
+                    placeholder="Digite sua senha"
+                    required
+                >
+
+                <button type="submit" id="botaoLogin">
+                    Entrar
+                </button>
+
+                <p id="mensagemLogin" role="alert"></p>
+
+            </form>
+
+        <a href="#" id="linkRecuperar" class="voltar">
+    Esqueci minha senha
+</a>
+
+<a href="index.html" class="voltar">
+    Voltar à página inicial
+</a>
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Escola Dominical © 2026</p>
+        <p>Igreja Metodista em São Roque</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="login.js"></script>
+
+</body>
+</html>

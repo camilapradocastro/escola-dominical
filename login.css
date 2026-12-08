@@ -1,0 +1,168 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #F7F5EF;
+    font-family: Georgia, serif;
+    color: #984D4D;
+}
+
+header {
+    background: #984D4D;
+    padding: 20px 7%;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo img {
+    width: 55px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.logo h1 {
+    color: white;
+    font-size: 28px;
+}
+
+.logo p {
+    color: white;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.login-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+    background: white;
+    border: 1px solid #E8DCD2;
+    border-radius: 12px;
+}
+
+.subtitulo {
+    color: #B58A4B;
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.login-card h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.descricao {
+    color: #806F68;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input {
+    padding: 14px;
+    border: 1px solid #DDCFC5;
+    border-radius: 7px;
+    font-size: 15px;
+    margin-bottom: 22px;
+}
+
+input:focus {
+    outline: 2px solid #984D4D;
+    border-color: transparent;
+}
+
+button {
+    padding: 15px;
+    border: none;
+    border-radius: 7px;
+    background: #984D4D;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #7F3D3D;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#mensagemLogin {
+    margin-top: 15px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.voltar {
+    display: block;
+    margin-top: 25px;
+    text-align: center;
+    color: #984D4D;
+    text-decoration: none;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #806F68;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+@media (max-width: 500px) {
+    .login-card {
+        padding: 28px 22px;
+    }
+
+    .logo h1 {
+        font-size: 22px;
+    }
+}
+.link-admin {
+    color: #984d4d;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 10px 16px;
+    border: 1px solid #984d4d;
+    border-radius: 7px;
+    transition: 0.3s;
+}
+
+.link-admin:hover {
+    background: #984d4d;
+    color: #fff;
+}

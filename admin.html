@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Painel Administrativo | Escola Dominical</title>
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <header class="admin-header">
+
+        <div class="logo">
+            <img src="cruz.png" alt="Cruz e Chama">
+
+            <div>
+                <h1>Escola Dominical</h1>
+                <p>Igreja Metodista em São Roque</p>
+            </div>
+        </div>
+
+        <a href="index.html" class="voltar">Página inicial</a>
+
+    </header>
+
+    <main class="container">
+
+        <section class="boas-vindas">
+            <p class="subtitulo">ÁREA ADMINISTRATIVA</p>
+
+            <h2>Painel de controle</h2>
+
+            <p>
+                Gerencie alunos, turmas e acompanhe
+                a frequência da Escola Dominical.
+            </p>
+        </section>
+
+      <section class="resumo">
+
+    <div class="card-resumo">
+        <span>Alunos cadastrados</span>
+        <strong id="totalAlunos">--</strong>
+    </div>
+
+    <div class="card-resumo">
+        <span>Turmas ativas</span>
+        <strong id="totalTurmas">--</strong>
+    </div>
+
+    <div class="card-resumo">
+        <span>Presenças do mês</span>
+        <strong id="totalPresencas">--</strong>
+    </div>
+
+</section>
+
+        </section>
+
+        <h3 class="titulo-secao">Gerenciamento</h3>
+
+        <section class="modulos">
+
+            <a href="aluno.html" class="card-modulo">
+                <span class="icone">♙</span>
+                <h3>Alunos</h3>
+                <p>Cadastro e histórico dos alunos.</p>
+            </a>
+
+            <a href="turmas.html" class="card-modulo">
+                <span class="icone">▤</span>
+                <h3>Turmas</h3>
+                <p>Organização das classes e professores.</p>
+            </a>
+
+            <a href="frequencia.html" class="card-modulo">
+                <span class="icone">▦</span>
+                <h3>Frequência</h3>
+                <p>Registro e acompanhamento de presença.</p>
+            </a>
+
+
+            <a href="#" class="card-modulo">
+                <span class="icone">▥</span>
+                <h3>Relatórios</h3>
+                <p>Estatísticas e indicadores de frequência.</p>
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Escola Dominical © 2026</p>
+        <p>Igreja Metodista em São Roque</p>
+    </footer>
+
+</body>
+</html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="admin.js"></script>

@@ -1,0 +1,158 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background-color: #F7F5EF;
+    color: #994c4c;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background-color: #994c4c;
+    padding: 25px 8%;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #F7F5EF;
+}
+
+.logo span {
+    font-size: 35px;
+}
+
+.logo h1 {
+    font-size: 22px;
+}
+
+.logo p {
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.boas-vindas {
+    max-width: 650px;
+    text-align: center;
+}
+
+.subtitulo {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #9A8050;
+    margin-bottom: 20px;
+}
+
+.boas-vindas h2 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.boas-vindas p:not(.subtitulo) {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #994c4c;
+}
+
+button {
+    background-color: #994c4c;
+    color: white;
+    border: none;
+    padding: 16px 32px;
+    margin-top: 30px;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #994c4c;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: #777;
+}
+
+.logo img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+.botao-presenca {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    padding: 16px 34px;
+    background: #984d4d;
+    color: #fff !important;
+    text-decoration: none !important;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.botao-presenca:hover {
+    background: #783c3c;
+    transform: translateY(-2px);
+}
+
+
+.link-admin,
+header a[href="login.html"] {
+    display: inline-block;
+    color: #fff !important;
+    text-decoration: none !important;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 10px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 7px;
+    transition: 0.3s;
+}
+
+.link-admin:hover,
+header a[href="login.html"]:hover {
+    background: #fff;
+    color: #984d4d !important;
+}
+
+.cabecalho {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.link-admin,
+header a[href="login.html"] {
+    margin-left: auto;
+}

@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Frequência | Escola Dominical</title>
+
+    <link rel="stylesheet" href="frequencia.css">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+
+        <div class="logo">
+            <img src="cruz.png" alt="Cruz e Chama">
+
+            <div>
+                <h1>Escola Dominical</h1>
+                <p>Igreja Metodista em São Roque</p>
+            </div>
+        </div>
+
+        <a href="admin.html">Voltar ao painel</a>
+
+    </header>
+
+    <main class="container">
+
+        <section class="titulo">
+            <p class="subtitulo">GERENCIAMENTO</p>
+            <h2>Controle de frequência</h2>
+            <p>Abra e encerre a chamada da Escola Dominical.</p>
+        </section>
+
+        <section class="painel-chamada">
+
+            <div>
+                <span>Situação da chamada</span>
+                <h3 id="statusChamada">Verificando...</h3>
+                <p id="dataChamada">Aguardando informações</p>
+            </div>
+
+            <div class="acoes-chamada">
+                <button id="btnAbrir">
+                    Abrir chamada
+                </button>
+
+                <button id="btnFechar" hidden>
+                    Fechar chamada
+                </button>
+            </div>
+
+        </section>
+
+        <section class="lista-turmas">
+
+            <h3>Turmas contempladas</h3>
+
+            <div id="cardsTurmas" class="cards-turmas"></div>
+
+        </section>
+
+<section class="historico-frequencia">
+
+    <h3>Histórico de frequência</h3>
+    <p>Consulte os registros de presença das aulas.</p>
+
+    <div class="filtros-frequencia">
+
+        <div>
+            <label for="filtroTurma">Turma</label>
+            <select id="filtroTurma">
+                <option value="">Todas as turmas</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="filtroData">Data da aula</label>
+            <input type="date" id="filtroData">
+        </div>
+
+        <button id="btnConsultar">Consultar</button>
+
+    </div>
+
+    <div class="tabela-frequencia">
+        <table>
+            <thead>
+                <tr>
+                    <th>Aluno</th>
+                    <th>Turma</th>
+                    <th>Data da aula</th>
+                    <th>Horário do registro</th>
+                </tr>
+            </thead>
+
+            <tbody id="listaFrequencia">
+                <tr>
+                    <td colspan="4">Selecione os filtros e consulte.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p id="mensagemFrequencia"></p>
+
+</section>
+
+        <p id="mensagemChamada"></p>
+
+    </main>
+
+    <footer>
+        <p>Escola Dominical © 2026</p>
+        <p>Igreja Metodista em São Roque</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="frequencia.js"></script>
+
+</body>
+</html>

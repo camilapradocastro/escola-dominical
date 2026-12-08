@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Redefinir senha | Escola Dominical</title>
+
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="cruz.png" alt="Cruz e Chama da Igreja Metodista">
+
+            <div>
+                <h1>Escola Dominical</h1>
+                <p>Igreja Metodista em São Roque</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="login-container">
+
+        <section class="login-card">
+
+            <p class="subtitulo">ÁREA RESTRITA</p>
+
+            <h2>Nova senha</h2>
+
+            <p class="descricao">
+                Cadastre uma nova senha para acessar o sistema.
+            </p>
+
+            <form id="formNovaSenha">
+
+                <label for="novaSenha">Nova senha</label>
+                <input
+                    type="password"
+                    id="novaSenha"
+                    minlength="8"
+                    placeholder="Mínimo de 8 caracteres"
+                    required
+                >
+
+                <label for="confirmarSenha">Confirmar nova senha</label>
+                <input
+                    type="password"
+                    id="confirmarSenha"
+                    minlength="8"
+                    placeholder="Digite novamente sua senha"
+                    required
+                >
+
+                <button type="submit" id="botaoSalvar">
+                    Salvar nova senha
+                </button>
+
+                <p id="mensagemSenha" role="alert"></p>
+
+            </form>
+
+            <a href="login.html" class="voltar">
+                Voltar ao login
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Escola Dominical © 2026</p>
+        <p>Igreja Metodista em São Roque</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="recuperar-senha.js"></script>
+
+</body>
+</html>

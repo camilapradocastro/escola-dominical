@@ -1,0 +1,184 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #F7F5EF;
+    font-family: Georgia, serif;
+    color: #984D4D;
+}
+
+header {
+    background: #984D4D;
+    padding: 20px 7%;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo img {
+    width: 55px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.logo h1 {
+    color: white;
+    font-size: 27px;
+}
+
+.logo p {
+    color: white;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.container {
+    flex: 1;
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 45px 20px;
+}
+
+.card-presenca {
+    background: white;
+    padding: 38px;
+    border: 1px solid #E8DCD2;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(80, 45, 40, 0.05);
+}
+
+.subtitulo {
+    color: #B58A4B;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.card-presenca h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.descricao {
+    color: #806F68;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #DDCFC5;
+    border-radius: 7px;
+    background: white;
+    font-size: 15px;
+    margin-bottom: 23px;
+    color: #514541;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid #984D4D;
+    border-color: transparent;
+}
+
+.ajuda {
+    color: #806F68;
+    font-size: 13px;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    cursor: pointer;
+    font-family: Georgia, serif;
+}
+
+.botao-principal {
+    background: #984D4D;
+    color: white;
+    margin-top: 25px;
+}
+
+.botao-principal:hover {
+    background: #7F3D3D;
+}
+
+.botao-principal:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.botao-secundario {
+    background: #F7F0EA;
+    color: #984D4D;
+    border: 1px solid #E8DCD2;
+    margin-bottom: 15px;
+}
+
+.botao-secundario:hover {
+    background: #EFE2D8;
+}
+
+.voltar {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    color: #984D4D;
+    text-decoration: none;
+}
+
+#mensagemPresenca {
+    margin-top: 18px;
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #806F68;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+@media (max-width: 500px) {
+    .card-presenca {
+        padding: 25px 20px;
+    }
+
+    .card-presenca h2 {
+        font-size: 25px;
+    }
+
+    .logo h1 {
+        font-size: 21px;
+    }
+}

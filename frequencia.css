@@ -1,0 +1,364 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f5ef;
+    color: #393333;
+}
+
+.cabecalho {
+    background: #fff;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e8e2dc;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 48px;
+}
+
+.logo h1 {
+    font-family: Georgia, serif;
+    color: #984d4d;
+    font-size: 22px;
+}
+
+.logo p {
+    font-size: 13px;
+    color: #777;
+    margin-top: 4px;
+}
+
+.cabecalho a {
+    color: #984d4d;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.cabecalho a:hover {
+    text-decoration: underline;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 25px;
+}
+
+.titulo {
+    margin-bottom: 30px;
+}
+
+.subtitulo {
+    color: #984d4d;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.titulo h2 {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    margin: 10px 0;
+}
+
+.titulo > p:last-child {
+    color: #777;
+}
+
+.painel-chamada {
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 3px 15px #00000008;
+}
+
+.painel-chamada span {
+    color: #777;
+    font-size: 14px;
+}
+
+.painel-chamada h3 {
+    margin: 10px 0;
+    font-size: 24px;
+}
+
+.aberta {
+    color: #39815b;
+}
+
+.fechada {
+    color: #984d4d;
+}
+
+.painel-chamada p {
+    color: #777;
+    font-size: 14px;
+}
+
+.acoes-chamada button {
+    border: none;
+    border-radius: 8px;
+    padding: 14px 22px;
+    background: #984d4d;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.acoes-chamada button:hover {
+    background: #783c3c;
+}
+
+.acoes-chamada button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.lista-turmas {
+    margin-top: 40px;
+}
+
+.lista-turmas h3 {
+    font-family: Georgia, serif;
+    margin-bottom: 20px;
+    font-size: 23px;
+}
+
+.cards-turmas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.card-turma {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid #eee6df;
+}
+
+.card-turma h4 {
+    color: #984d4d;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.card-turma p {
+    color: #777;
+    font-size: 14px;
+}
+
+/* HISTÓRICO DE FREQUÊNCIA */
+
+.historico-frequencia {
+    margin-top: 40px;
+    padding: 30px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px #00000008;
+}
+
+.historico-frequencia h3 {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    color: #393333;
+    margin-bottom: 10px;
+}
+
+.historico-frequencia > p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.filtros-frequencia {
+    display: flex;
+    align-items: end;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.filtros-frequencia div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filtros-frequencia label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #514747;
+}
+
+.filtros-frequencia select,
+.filtros-frequencia input {
+    min-width: 210px;
+    padding: 12px;
+    border: 1px solid #ded5ce;
+    border-radius: 8px;
+    background: #fff;
+    color: #393333;
+    font-size: 14px;
+    outline: none;
+}
+
+.filtros-frequencia select:focus,
+.filtros-frequencia input:focus {
+    border-color: #984d4d;
+    box-shadow: 0 0 0 3px #984d4d18;
+}
+
+#btnConsultar {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    background: #984d4d;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#btnConsultar:hover {
+    background: #783c3c;
+}
+
+#btnConsultar:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.tabela-frequencia {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #eee6df;
+    border-radius: 10px;
+}
+
+.tabela-frequencia table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tabela-frequencia th {
+    background: #f7f1ed;
+    color: #984d4d;
+    font-size: 13px;
+    padding: 16px;
+    white-space: nowrap;
+}
+
+.tabela-frequencia td {
+    padding: 16px;
+    border-top: 1px solid #eee6df;
+    font-size: 14px;
+    color: #514747;
+}
+
+.tabela-frequencia tbody tr:nth-child(even) {
+    background: #fcfaf8;
+}
+
+.tabela-frequencia tbody tr:hover {
+    background: #f7f1ed;
+}
+
+#mensagemFrequencia {
+    margin-top: 18px;
+    color: #984d4d;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#mensagemChamada {
+    margin-top: 20px;
+    color: #984d4d;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #888;
+    font-size: 13px;
+}
+
+footer p + p {
+    margin-top: 5px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+    .cabecalho {
+        padding: 18px;
+        gap: 15px;
+    }
+
+    .logo h1 {
+        font-size: 17px;
+    }
+
+    .painel-chamada {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cards-turmas {
+        grid-template-columns: 1fr;
+    }
+
+    .titulo h2 {
+        font-size: 28px;
+    }
+
+    .historico-frequencia {
+        padding: 20px;
+    }
+
+    .filtros-frequencia {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filtros-frequencia div {
+        width: 100%;
+    }
+
+    .filtros-frequencia select,
+    .filtros-frequencia input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    #btnConsultar {
+        width: 100%;
+    }
+}

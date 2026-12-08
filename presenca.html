@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registrar presença | Escola Dominical</title>
+
+    <link rel="stylesheet" href="presenca.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="cruz.png" alt="Cruz e Chama da Igreja Metodista">
+
+            <div>
+                <h1>Escola Dominical</h1>
+                <p>Igreja Metodista em São Roque</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="card-presenca">
+
+            <p class="subtitulo">ESCOLA DOMINICAL</p>
+
+            <h2>Registrar presença</h2>
+
+            <p class="descricao">
+                Que bom ter você conosco! Selecione sua turma
+                para registrar sua presença.
+            </p>
+
+
+<form id="formPresenca">
+
+    <label for="turma">
+        1. Qual é a sua turma?
+    </label>
+
+    <select id="turma" required>
+        <option value="">Carregando turmas...</option>
+    </select>
+
+    <div class="campo-presenca">
+
+        <label for="nomeAluno">
+            2. Digite seu nome completo
+        </label>
+
+        <input
+            type="text"
+            id="nomeAluno"
+            placeholder="Digite seu nome completo"
+            autocomplete="name"
+            maxlength="150"
+            required
+        >
+
+    </div>
+
+    <p class="ajuda">
+        Confira se digitou seu nome corretamente antes de confirmar.
+    </p>
+
+    <button
+        type="submit"
+        id="botaoConfirmar"
+        class="botao-principal"
+        disabled>
+        Confirmar presença
+    </button>
+
+    <p id="mensagemPresenca" role="status" aria-live="polite"></p>
+
+</form>
+
+
+        </section>
+
+        <a href="index.html" class="voltar">
+            Voltar à página inicial
+        </a>
+
+    </main>
+
+    <footer>
+        <p>Escola Dominical © 2026</p>
+        <p>Igreja Metodista em São Roque</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="presenca.js"></script>
+
+</body>
+</html>

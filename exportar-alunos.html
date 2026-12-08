@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Exportar alunos</title>
+</head>
+<body>
+    <h2>Exportação de alunos</h2>
+    <button id="exportar">Baixar lista de alunos</button>
+
+    <script>
+        document.getElementById("exportar").addEventListener("click", () => {
+            const dados = localStorage.getItem("alunosEscolaDominical");
+
+            if (!dados) {
+                alert("Não encontramos alunos salvos neste endereço.");
+                return;
+            }
+
+            const arquivo = new Blob(
+                [dados],
+                { type: "application/json" }
+            );
+
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(arquivo);
+            link.download = "alunos-escola-dominical.json";
+            link.click();
+
+            URL.revokeObjectURL(link.href);
+        });
+    </script>
+</body>
+</html>

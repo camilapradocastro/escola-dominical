@@ -1,0 +1,173 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #F7F5EF;
+    color: #984D4D;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-header {
+    background: #984D4D;
+    padding: 22px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: white;
+}
+
+.logo img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.logo h1 {
+    font-size: 23px;
+}
+
+.logo p {
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.voltar {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.container {
+    width: 85%;
+    max-width: 1200px;
+    margin: 55px auto;
+    flex: 1;
+}
+
+.boas-vindas {
+    margin-bottom: 35px;
+}
+
+.subtitulo {
+    color: #A77A42;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.boas-vindas h2 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.boas-vindas p {
+    color: #777;
+    line-height: 1.6;
+}
+
+.resumo {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 45px;
+}
+
+.card-resumo {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #E8DFD7;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card-resumo span {
+    color: #777;
+    font-size: 14px;
+}
+
+.card-resumo strong {
+    font-size: 30px;
+}
+
+.titulo-secao {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.modulos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card-modulo {
+    background: white;
+    padding: 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #984D4D;
+    border: 1px solid #E8DFD7;
+    transition: 0.3s;
+}
+
+.card-modulo:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.07);
+}
+
+.icone {
+    font-size: 30px;
+}
+
+.card-modulo h3 {
+    margin: 15px 0 10px;
+}
+
+.card-modulo p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+    font-size: 12px;
+}
+
+@media (max-width: 700px) {
+
+    .container {
+        width: 90%;
+    }
+
+    .resumo,
+    .modulos {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-header {
+        padding: 18px 5%;
+    }
+
+    .logo h1 {
+        font-size: 18px;
+    }
+
+}

@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Alunos | Escola Dominical</title>
+
+    <link rel="stylesheet" href="aluno.css">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+
+        <div class="logo">
+            <img src="cruz.png" alt="Cruz e Chama">
+
+            <div>
+                <h1>Escola Dominical</h1>
+                <p>Igreja Metodista em São Roque</p>
+            </div>
+        </div>
+
+        <a href="admin.html">Voltar ao painel</a>
+
+    </header>
+
+    <main class="container">
+
+        <section class="titulo">
+            <p class="subtitulo">GERENCIAMENTO</p>
+            <h2>Alunos</h2>
+            <p>Cadastre e acompanhe os alunos da Escola Dominical.</p>
+        </section>
+
+        <section class="indicadores">
+
+            <div class="indicador">
+                <span>Total de alunos</span>
+                <strong id="totalAlunos">0</strong>
+            </div>
+
+            <div class="indicador">
+                <span>Alunos ativos</span>
+                <strong id="alunosAtivos">0</strong>
+            </div>
+
+        </section>
+
+        <section class="formulario">
+
+            <h3 id="tituloFormulario">Cadastrar novo aluno</h3>
+
+            <form id="formAluno">
+
+                <input type="hidden" id="idAluno">
+
+                <div class="campo">
+                    <label for="nomeAluno">Nome completo</label>
+                    <input
+                        type="text"
+                        id="nomeAluno"
+                        placeholder="Digite o nome do aluno"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="turmaAluno">Turma</label>
+
+                    <select id="turmaAluno" required>
+                        <option value="">Selecione uma turma</option>
+                        <option>Berçário</option>
+                        <option>Crianças</option>
+                        <option>Juvenil</option>
+                        <option>Jovens</option>
+                        <option>Adultos - revista</option>
+                        <option>Adultos - sala temática</option>
+                    </select>
+                </div>
+
+                <div class="acoes">
+                    <button type="submit" id="btnSalvar">
+                        Cadastrar aluno
+                    </button>
+
+                    <button
+                        type="button"
+                        id="btnCancelar"
+                        class="cancelar"
+                        hidden
+                    >
+                        Cancelar edição
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <section class="lista-alunos">
+
+            <div class="cabecalho-lista">
+                <h3>Alunos cadastrados</h3>
+
+                <input
+                    type="search"
+                    id="pesquisaAluno"
+                    placeholder="Pesquisar aluno..."
+                >
+            </div>
+
+            <div class="tabela-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Turma</th>
+                            <th>Situação</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaAlunos"></tbody>
+
+                </table>
+
+            </div>
+
+            <p id="mensagemVazia">
+                Nenhum aluno cadastrado.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Escola Dominical © 2026</p>
+        <p>Igreja Metodista em São Roque</p>
+    </footer>
+
+</body>
+</html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="aluno.js"></script>

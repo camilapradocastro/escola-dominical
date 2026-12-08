@@ -1,0 +1,366 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #F7F5EF;
+    color: #984D4D;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.cabecalho {
+    background: #984D4D;
+    padding: 22px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: white;
+}
+
+.logo img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.logo h1 {
+    font-size: 23px;
+}
+
+.logo p {
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.cabecalho a {
+    color: white;
+    text-decoration: none;
+}
+
+.container {
+    width: 85%;
+    max-width: 1200px;
+    margin: 50px auto;
+    flex: 1;
+}
+
+.titulo {
+    margin-bottom: 30px;
+}
+
+.subtitulo {
+    color: #A77A42;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.titulo h2 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.titulo p:last-child {
+    color: #777;
+}
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.indicador,
+.formulario,
+.lista-professores,
+.lista-turmas {
+    background: white;
+    border: 1px solid #E8DFD7;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.indicador {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.indicador span {
+    color: #777;
+    font-size: 14px;
+}
+
+.indicador strong {
+    font-size: 30px;
+}
+
+.formulario h3,
+.lista-professores h3,
+.lista-turmas h3 {
+    font-size: 21px;
+    margin-bottom: 22px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.campo label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #DDD2CB;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background: white;
+}
+
+.campo input:focus,
+.campo select:focus {
+    outline: 2px solid #C99B96;
+    border-color: #984D4D;
+}
+
+button {
+    background: #984D4D;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #793B3B;
+}
+
+button.remover {
+    background: #777;
+    padding: 8px 12px;
+}
+
+.tabela-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+}
+
+th,
+td {
+    padding: 15px 12px;
+    text-align: left;
+    border-bottom: 1px solid #EEE7E2;
+    font-size: 14px;
+}
+
+th {
+    background: #F8F4F1;
+}
+
+td {
+    color: #555;
+}
+
+#mensagemProfessores {
+    text-align: center;
+    padding: 20px;
+    color: #888;
+}
+
+.cards-turmas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.card-turma {
+    border: 1px solid #E8DFD7;
+    border-radius: 9px;
+    padding: 22px;
+    background: #FFFEFC;
+}
+
+.card-turma h4 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.card-turma p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.card-turma strong {
+    color: #984D4D;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+    font-size: 12px;
+}
+
+@media (max-width: 700px) {
+
+    .container {
+        width: 92%;
+        margin: 30px auto;
+    }
+
+    .cabecalho {
+        padding: 18px 5%;
+    }
+
+    .logo h1 {
+        font-size: 17px;
+    }
+
+    .logo img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .indicadores,
+    .cards-turmas {
+        grid-template-columns: 1fr;
+    }
+
+    .titulo h2 {
+        font-size: 29px;
+    }
+}
+
+.acoes-turma {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.acoes-turma button {
+    padding: 9px 15px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.botao-editar-turma {
+    background: #984d4d;
+    color: white;
+    border: 1px solid #984d4d;
+}
+
+.botao-editar-turma:hover {
+    background: #783c3c;
+}
+
+.botao-excluir-turma {
+    background: white;
+    color: #984d4d;
+    border: 1px solid #984d4d;
+}
+
+.botao-excluir-turma:hover {
+    background: #f7eaea;
+}
+#listaProfessores button + button {
+    margin-left: 8px;
+}
+
+.cadastro-turma {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #eee6df;
+    margin-bottom: 30px;
+}
+
+.cadastro-turma h3 {
+    font-family: Georgia, serif;
+    color: #393333;
+    margin-bottom: 8px;
+}
+
+.cadastro-turma > p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+#formNovaTurma {
+    display: flex;
+    align-items: end;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+#formNovaTurma div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    min-width: 220px;
+}
+
+#formNovaTurma label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#formNovaTurma input {
+    padding: 12px;
+    border: 1px solid #ded5ce;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+#formNovaTurma button {
+    padding: 13px 20px;
+    background: #984d4d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#formNovaTurma button:hover {
+    background: #783c3c;
+}
+
+#mensagemNovaTurma {
+    margin-top: 15px;
+    font-size: 14px;
+}

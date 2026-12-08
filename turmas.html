@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Turmas e Professores | Escola Dominical</title>
+
+    <link rel="stylesheet" href="turmas.css">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+
+        <div class="logo">
+            <img src="cruz.png" alt="Cruz e Chama">
+
+            <div>
+                <h1>Escola Dominical</h1>
+                <p>Igreja Metodista em São Roque</p>
+            </div>
+        </div>
+
+        <a href="admin.html">Voltar ao painel</a>
+
+    </header>
+
+    <main class="container">
+
+        <section class="titulo">
+            <p class="subtitulo">GERENCIAMENTO</p>
+            <h2>Turmas e professores</h2>
+            <p>Organize as classes e seus respectivos responsáveis.</p>
+        </section>
+
+        <section class="indicadores">
+
+            <div class="indicador">
+                <span>Turmas cadastradas</span>
+                <strong id="totalTurmas">6</strong>
+            </div>
+
+<section class="cadastro-turma">
+    <h3>Cadastrar nova turma</h3>
+    <p>Adicione uma nova turma à Escola Dominical.</p>
+
+    <form id="formNovaTurma">
+        <div>
+            <label for="nomeNovaTurma">Nome da turma</label>
+            <input
+                type="text"
+                id="nomeNovaTurma"
+                placeholder="Ex.: Pré-adolescentes"
+                maxlength="100"
+                required
+            >
+        </div>
+
+        <button type="submit">Cadastrar turma</button>
+    </form>
+
+    <p id="mensagemNovaTurma"></p>
+</section>
+
+            <div class="indicador">
+                <span>Professores cadastrados</span>
+                <strong id="totalProfessores">0</strong>
+            </div>
+
+        </section>
+
+        <section class="formulario">
+
+            <h3>Cadastrar professor</h3>
+
+            <form id="formProfessor">
+
+                <div class="campo">
+                    <label for="nomeProfessor">Nome completo</label>
+                    <input
+                        type="text"
+                        id="nomeProfessor"
+                        placeholder="Digite o nome do professor"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="nascimentoProfessor">Data de nascimento</label>
+                    <input
+                        type="date"
+                        id="nascimentoProfessor"
+                        required
+                    >
+                </div>
+
+                <button type="submit">
+                    Cadastrar professor
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="formulario">
+
+            <h3>Definir professor responsável</h3>
+
+            <form id="formResponsavel">
+
+                <div class="campo">
+                    <label for="turmaSelecionada">Turma</label>
+
+                    <select id="turmaSelecionada" required>
+                        <option value="">Selecione uma turma</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="professorSelecionado">Professor</label>
+
+                    <select id="professorSelecionado" required>
+                        <option value="">Selecione um professor</option>
+                    </select>
+                </div>
+
+                <button type="submit">
+                    Salvar responsável
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="lista-professores">
+
+            <h3>Professores cadastrados</h3>
+
+            <div class="tabela-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Data de nascimento</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaProfessores"></tbody>
+                </table>
+
+            </div>
+
+            <p id="mensagemProfessores">
+                Nenhum professor cadastrado.
+            </p>
+
+        </section>
+
+        <section class="lista-turmas">
+
+            <h3>Turmas da Escola Dominical</h3>
+
+            <div id="cardsTurmas" class="cards-turmas"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Escola Dominical © 2026</p>
+        <p>Igreja Metodista em São Roque</p>
+    </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="turmas.js"></script>
+
+</body>
+</html>
