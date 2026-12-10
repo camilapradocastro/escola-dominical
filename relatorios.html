@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatórios | Escola Dominical</title>
+    <link rel="stylesheet" href="relatorios.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="cabecalho">
+            <img src="cruz.png" alt="Logo Igreja Metodista">
+            <div>
+                <h1>Escola Dominical</h1>
+                <p>Igreja Metodista em São Roque</p>
+            </div>
+            <a href="admin.html">Voltar ao painel</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="titulo-pagina">
+            <h2>Relatórios</h2>
+            <p>Consulte e exporte os registros de frequência da Escola Dominical.</p>
+        </section>
+
+        <section class="card-relatorio">
+            <h3>Frequência individual</h3>
+            <p>Consulte o histórico de presença de um aluno.</p>
+
+            <label for="filtroAluno">Aluno</label>
+            <select id="filtroAluno">
+                <option value="">Selecione um aluno</option>
+            </select>
+
+            <label for="dataInicialIndividual">Data inicial</label>
+            <input type="date" id="dataInicialIndividual">
+
+            <label for="dataFinalIndividual">Data final</label>
+            <input type="date" id="dataFinalIndividual">
+
+            <button id="btnConsultarIndividual">Consultar frequência</button>
+            <button id="btnExcelIndividual" disabled>Exportar para Excel</button>
+
+            <div id="resultadoIndividual"></div>
+        </section>
+
+        <section class="card-relatorio">
+            <h3>Frequência por turma</h3>
+            <p>Consulte as presenças registradas em uma turma.</p>
+
+            <label for="filtroTurma">Turma</label>
+            <select id="filtroTurma">
+                <option value="">Selecione uma turma</option>
+            </select>
+
+            <label for="dataInicialTurma">Data inicial</label>
+            <input type="date" id="dataInicialTurma">
+
+            <label for="dataFinalTurma">Data final</label>
+            <input type="date" id="dataFinalTurma">
+
+            <button id="btnConsultarTurma">Consultar turma</button>
+            <button id="btnExcelTurma" disabled>Exportar para Excel</button>
+
+            <div id="resultadoTurma"></div>
+        </section>
+
+        <section class="card-relatorio">
+            <h3>Relatório mensal</h3>
+            <p>Visualize a frequência geral da Escola Dominical no mês selecionado.</p>
+
+            <label for="filtroMes">Mês</label>
+            <input type="month" id="filtroMes">
+
+            <button id="btnConsultarMensal">Gerar relatório</button>
+            <button id="btnExcelMensal" disabled>Exportar para Excel</button>
+
+            <div id="resultadoMensal"></div>
+        </section>
+
+        <section class="card-relatorio">
+            <h3>Relatório anual</h3>
+            <p>Acompanhe a quantidade de presenças da Escola Dominical ao longo do ano.</p>
+
+            <label for="filtroAno">Ano</label>
+            <input type="number" id="filtroAno" min="2020" max="2100" value="2026">
+
+            <button id="btnConsultarAnual">Gerar relatório anual</button>
+            <button id="btnExcelAnual" disabled>Exportar para Excel</button>
+
+            <div id="resultadoAnual"></div>
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+    <script src="supabase-config.js"></script>
+    <script src="relatorios.js"></script>
+
+</body>
+</html>

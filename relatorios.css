@@ -1,0 +1,256 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f5ef;
+    color: #333;
+}
+
+header {
+    background: #984d4d;
+    color: white;
+    padding: 18px 5%;
+}
+
+.cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.cabecalho img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+.cabecalho h1 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+}
+
+.cabecalho p {
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.cabecalho a {
+    margin-left: auto;
+    color: white;
+    text-decoration: none;
+    border: 1px solid white;
+    padding: 10px 15px;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.cabecalho a:hover {
+    background: white;
+    color: #984d4d;
+}
+
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+.titulo-pagina {
+    margin-bottom: 30px;
+}
+
+.titulo-pagina h2 {
+    font-family: Georgia, serif;
+    color: #984d4d;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.titulo-pagina p {
+    color: #666;
+    line-height: 1.5;
+}
+
+.card-relatorio {
+    background: white;
+    padding: 28px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.card-relatorio h3 {
+    color: #984d4d;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.card-relatorio p {
+    color: #666;
+    margin-bottom: 22px;
+    line-height: 1.5;
+}
+
+.card-relatorio label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin: 15px 0 7px;
+}
+
+.card-relatorio select,
+.card-relatorio input {
+    width: 100%;
+    max-width: 450px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-size: 14px;
+    background: white;
+}
+
+.card-relatorio button {
+    padding: 12px 18px;
+    margin: 20px 8px 0 0;
+    border: 1px solid #984d4d;
+    border-radius: 7px;
+    background: #984d4d;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.card-relatorio button:hover:not(:disabled) {
+    background: #783c3c;
+}
+
+.card-relatorio button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+#btnExcelIndividual,
+#btnExcelTurma,
+#btnExcelMensal {
+    background: white;
+    color: #984d4d;
+}
+
+#btnExcelIndividual:hover:not(:disabled),
+#btnExcelTurma:hover:not(:disabled),
+#btnExcelMensal:hover:not(:disabled) {
+    background: #f7eaea;
+}
+
+#resultadoIndividual,
+#resultadoTurma,
+#resultadoMensal {
+    margin-top: 25px;
+    overflow-x: auto;
+}
+
+@media (max-width: 600px) {
+    .cabecalho {
+        flex-wrap: wrap;
+    }
+
+    .cabecalho h1 {
+        font-size: 19px;
+    }
+
+    .cabecalho a {
+        margin-left: 0;
+    }
+
+    main {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    .card-relatorio {
+        padding: 20px;
+    }
+
+    .card-relatorio button {
+        width: 100%;
+        margin-right: 0;
+    }
+}
+
+.tabela-relatorio {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    min-width: 550px;
+}
+
+.tabela-relatorio th,
+.tabela-relatorio td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    font-size: 14px;
+}
+
+.tabela-relatorio th {
+    background: #984d4d;
+    color: white;
+}
+
+.tabela-relatorio tr:hover {
+    background: #f7f5ef;
+}
+
+.indicadores-mensais {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.indicador {
+    background: #f7f5ef;
+    border: 1px solid #eadada;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.indicador span {
+    color: #666;
+    font-size: 13px;
+}
+
+.indicador strong {
+    color: #984d4d;
+    font-family: Georgia, serif;
+    font-size: 27px;
+}
+
+#resultadoMensal h4 {
+    color: #984d4d;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    margin: 28px 0 12px;
+}
+
+@media (max-width: 700px) {
+    .indicadores-mensais {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 400px) {
+    .indicadores-mensais {
+        grid-template-columns: 1fr;
+    }
+}
