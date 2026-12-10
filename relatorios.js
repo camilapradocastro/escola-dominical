@@ -282,6 +282,80 @@ function calcularPresencasPorTurma(turmaId) {
         };
     });
 }
+
+function renderizarGraficoComparativoTurmas() {
+    resultadoAnual.insertAdjacentHTML("beforeend", `
+        <div class="card-relatorio">
+            <h3>Comparativo anual de presenças por turma</h3>
+
+            <div style="position: relative; width: 100%; height: 350px;">
+                <canvas id="graficoComparativoTurmas"></canvas>
+            </div>
+        </div>
+    `);
+
+    const totaisTurmas = turmas.map(turma => {
+        const dados = calcularPresencasPorTurma(turma.id);
+
+        const total = dados.reduce(
+            (soma, item) => soma + Number(item.presencas || 0),
+            0
+        );
+
+        return total;
+    });
+
+    const grafico = new Chart(
+        document.getElementById("graficoComparativoTurmas"),
+        {
+            type: "bar",
+            data: {
+                labels: turmas.map(turma => turma.nome),
+                datasets: [{
+                    label: "Total de presenças",
+                    data: totaisTurmas,
+                    backgroundColor: "#984D4D",
+                    borderColor: "#783C3C",
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        },
+                        title: {
+                            display: true,
+                            text: "Total de presenças"
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: "Turmas"
+                        }
+                    }
+                },
+                plugins: {
+    legend: {
+        display: false
+    },
+    tooltip: {
+        enabled: true
+    }
+}
+            }
+        }
+    );
+
+    graficosAnuais.push(grafico);
+}
+
+
 function renderizarGraficosTurmasAnuais() {
     turmas.forEach((turma, indice) => {
         const dadosTurmaAnual = calcularPresencasPorTurma(turma.id);
@@ -312,6 +386,11 @@ function renderizarGraficosTurmasAnuais() {
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
+                    layout: {
+    padding: {
+        top: 25
+    }
+},
                     scales: {
                         y: {
                             beginAtZero: true,
@@ -1065,7 +1144,14 @@ async function exportarExcelAnual() {
             });
         }
 
-        function adicionarGrafico(worksheet, canvasId) {
+        function adicionarGrafico(
+            worksheet,
+            canvasId,
+            coluna = 3,
+            linha = 1,
+            largura = 520,
+            altura = 300
+        ) {
             const canvas = document.getElementById(canvasId);
 
             if (!canvas) return;
@@ -1076,63 +1162,586 @@ async function exportarExcelAnual() {
             });
 
             worksheet.addImage(imagem, {
-                tl: { col: 3, row: 1 },
-                ext: { width: 650, height: 350 }
+                tl: { col: coluna, row: linha },
+                ext: { width: largura, height: altura }
             });
         }
 
-        // ABA 1: RESUMO GERAL
+        // ABA 1: RESUMO GERAL - DASHBOARD
         const geral = workbook.addWorksheet("Resumo geral");
 
+        // Título
         geral.addRow(["ESCOLA DOMINICAL"]);
         geral.addRow(["Igreja Metodista em São Roque"]);
         geral.addRow(["RELATÓRIO ANUAL DE PRESENÇAS"]);
         geral.addRow(["Ano", filtroAno.value]);
         geral.addRow([]);
+
+        // Indicadores do ano
+        const totalAlunosAtivos = alunos.length;
+        const totalTurmas = turmas.length;
+
+        const datasComPresenca = new Set(
+            dadosAnuais
+                .map(registro => registro.chamadas?.data_aula)
+                .filter(Boolean)
+        ).size;
+
+        const totalPresencas = resumoAnual.reduce(
+            (total, item) => total + Number(item.presencas || 0),
+            0
+        );
+
+        geral.addRow(["INDICADORES DO ANO"]);
+        geral.addRow(["Alunos ativos", totalAlunosAtivos]);
+        geral.addRow(["Turmas cadastradas", totalTurmas]);
+        geral.addRow(["Datas com presença registrada", datasComPresenca]);
+        geral.addRow(["Total de presenças", totalPresencas]);
+
+        geral.addRow([]);
         geral.addRow(["Mês", "Total de presenças"]);
 
+        // Resumo mensal
         resumoAnual.forEach(item => {
             geral.addRow([item.mes, item.presencas]);
         });
 
-        formatarCabecalho(geral, 6);
+        // Ranking de presenças por turma
+        geral.addRow([]);
+        geral.addRow(["RANKING DE PRESENÇAS POR TURMA"]);
+        geral.addRow([
+            "Turma",
+            "Total de presenças",
+            "Participação no total"
+        ]);
 
+        const rankingTurmas = turmas.map(turma => {
+            const quantidade = dadosAnuais.filter(
+                registro => registro.turma_id === turma.id
+            ).length;
+
+            return {
+                nome: turma.nome,
+                presencas: quantidade,
+                participacao: totalPresencas > 0
+                    ? quantidade / totalPresencas
+                    : 0
+            };
+        }).sort((a, b) => b.presencas - a.presencas);
+
+        rankingTurmas.forEach(turma => {
+            geral.addRow([
+                turma.nome,
+                turma.presencas,
+                turma.participacao
+            ]);
+        });
+
+        // Formatação dos títulos
+        [1, 2, 3].forEach(linha => {
+            geral.mergeCells(`A${linha}:B${linha}`);
+            geral.getCell(`A${linha}`).font = {
+                bold: true,
+                color: { argb: "FF984D4D" },
+                size: linha === 1 ? 16 : 12
+            };
+        });
+
+        geral.getCell("A6").font = {
+            bold: true,
+            color: { argb: "FF984D4D" },
+            size: 12
+        };
+
+        // Destaque dos indicadores
+        for (let linha = 7; linha <= 10; linha++) {
+            geral.getCell(`A${linha}`).font = { bold: true };
+            geral.getCell(`A${linha}`).fill = {
+                type: "pattern",
+                pattern: "solid",
+                fgColor: { argb: "FFF5EEEE" }
+            };
+
+            geral.getCell(`B${linha}`).font = {
+                bold: true,
+                size: 14,
+                color: { argb: "FF984D4D" }
+            };
+            geral.getCell(`B${linha}`).alignment = {
+                horizontal: "center"
+            };
+        }
+
+        // Cabeçalho da tabela mensal
+        formatarCabecalho(geral, 12);
+
+        // Acabamento visual da tabela mensal
+        for (let linha = 13; linha <= 24; linha++) {
+            const row = geral.getRow(linha);
+
+            row.eachCell(cell => {
+                cell.border = {
+                    bottom: {
+                        style: "thin",
+                        color: { argb: "FFE5D6D6" }
+                    }
+                };
+
+                if (linha % 2 === 1) {
+                    cell.fill = {
+                        type: "pattern",
+                        pattern: "solid",
+                        fgColor: { argb: "FFFAF5F3" }
+                    };
+                }
+            });
+
+            geral.getCell(`B${linha}`).alignment = {
+                horizontal: "center",
+                vertical: "middle"
+            };
+
+            geral.getRow(linha).height = 21;
+        }
+
+        // Destaque do título do ranking
+        geral.mergeCells("A26:C26");
+        geral.getCell("A26").font = {
+            bold: true,
+            size: 12,
+            color: { argb: "FF984D4D" }
+        };
+        geral.getCell("A26").fill = {
+            type: "pattern",
+            pattern: "solid",
+            fgColor: { argb: "FFF5EEEE" }
+        };
+
+        // Cabeçalho do ranking
+        formatarCabecalho(geral, 27);
+
+        // Acabamento das linhas do ranking
+        for (let linha = 28; linha < 28 + rankingTurmas.length; linha++) {
+            const row = geral.getRow(linha);
+
+            row.eachCell(cell => {
+                cell.border = {
+                    bottom: {
+                        style: "thin",
+                        color: { argb: "FFE5D6D6" }
+                    }
+                };
+                            // Destaque para a turma com maior frequência
+            if (linha === 28 && rankingTurmas[0]?.presencas > 0) {
+                row.eachCell(cell => {
+                    cell.font = {
+                        bold: true,
+                        color: { argb: "FF984D4D" }
+                    };
+
+                    cell.fill = {
+                        type: "pattern",
+                        pattern: "solid",
+                        fgColor: { argb: "FFF5EEEE" }
+                    };
+                });
+            }
+
+                if (linha % 2 === 0) {
+                    cell.fill = {
+                        type: "pattern",
+                        pattern: "solid",
+                        fgColor: { argb: "FFFAF5F3" }
+                    };
+                }
+            });
+
+            geral.getCell(`B${linha}`).alignment = {
+                horizontal: "center"
+            };
+
+            geral.getCell(`C${linha}`).numFmt = "0.0%";
+            geral.getCell(`C${linha}`).alignment = {
+                horizontal: "center"
+            };
+
+            geral.getRow(linha).height = 21;
+        }
+
+        geral.getRow(12).height = 25;
+        geral.getRow(27).height = 30;
+
+        // Formatação do ranking
+        const linhaCabecalhoRanking = 27;
+        formatarCabecalho(geral, linhaCabecalhoRanking);
+
+        rankingTurmas.forEach((turma, indice) => {
+            const linha = linhaCabecalhoRanking + 1 + indice;
+
+            geral.getCell(`B${linha}`).alignment = {
+                horizontal: "center"
+            };
+
+            geral.getCell(`C${linha}`).numFmt = "0.0%";
+            geral.getCell(`C${linha}`).alignment = {
+                horizontal: "center"
+            };
+        });
         geral.columns = [
-            { width: 25 },
-            { width: 25 }
-        ];
+    { width: 35 },
+    { width: 22 },
+    { width: 24 },
+    { width: 18 }
+];
+        // Gráfico geral
+adicionarGrafico(geral, "graficoGeralAnual", 3, 1, 520, 300);
 
-        adicionarGrafico(geral, "graficoGeralAnual");
-
-        // ABAS INDIVIDUAIS DAS TURMAS
+       
+        // ABAS INDIVIDUAIS DAS TURMAS - DASHBOARD
         turmas.forEach((turma, indice) => {
             const nomeAba = turma.nome.substring(0, 31);
             const worksheet = workbook.addWorksheet(nomeAba);
 
             const dados = calcularPresencasPorTurma(turma.id);
 
-            worksheet.addRow(["RELATÓRIO ANUAL POR TURMA"]);
+            // Registros da turma no ano selecionado
+            const registrosTurma = dadosAnuais.filter(
+                registro => registro.turma_id === turma.id
+            );
+
+            // Indicadores
+            const totalPresencasTurma = dados.reduce(
+                (total, item) => total + Number(item.presencas || 0),
+                0
+            );
+
+            const diasComPresenca = new Set(
+                registrosTurma
+                    .map(registro => registro.chamadas?.data_aula)
+                    .filter(Boolean)
+            ).size;
+
+            const mediaPresencas = diasComPresenca > 0
+                ? totalPresencasTurma / diasComPresenca
+                : 0;
+
+            // Título e identificação
+            worksheet.addRow(["RELATÓRIO ANUAL DE PRESENÇAS"]);
+            worksheet.mergeCells("A1:B1");
+
+            worksheet.addRow(["ESCOLA DOMINICAL"]);
+            worksheet.mergeCells("A2:B2");
+
             worksheet.addRow(["Turma", turma.nome]);
             worksheet.addRow(["Ano", filtroAno.value]);
             worksheet.addRow([]);
+
+            // Indicadores
+            worksheet.addRow(["INDICADORES DA TURMA"]);
+            worksheet.addRow(["Total de presenças", totalPresencasTurma]);
+            worksheet.addRow(["Dias com presença registrada", diasComPresenca]);
+            worksheet.addRow(["Média de presenças por dia", mediaPresencas]);
+
+            worksheet.addRow([]);
+
+            // Evolução mensal
+            worksheet.addRow(["EVOLUÇÃO MENSAL"]);
             worksheet.addRow(["Mês", "Total de presenças"]);
 
             dados.forEach(item => {
                 worksheet.addRow([item.mes, item.presencas]);
             });
 
-            formatarCabecalho(worksheet, 5);
+            // Formatação do título
+            worksheet.getCell("A1").font = {
+                bold: true,
+                size: 16,
+                color: { argb: "FF984D4D" }
+            };
 
+            worksheet.getCell("A2").font = {
+                bold: true,
+                size: 12,
+                color: { argb: "FF984D4D" }
+            };
+
+            worksheet.getCell("A3").font = { bold: true };
+            worksheet.getCell("A4").font = { bold: true };
+
+            
+        // Cartões visuais dos indicadores
+        for (let linha = 7; linha <= 10; linha++) {
+            const celulaTitulo = geral.getCell(`A${linha}`);
+            const celulaValor = geral.getCell(`B${linha}`);
+
+            [celulaTitulo, celulaValor].forEach(cell => {
+                cell.fill = {
+                    type: "pattern",
+                    pattern: "solid",
+                    fgColor: { argb: "FFF5EEEE" }
+                };
+
+                cell.border = {
+                    top: {
+                        style: "thin",
+                        color: { argb: "FFE5D6D6" }
+                    },
+                    bottom: {
+                        style: "thin",
+                        color: { argb: "FFE5D6D6" }
+                    },
+                    left: {
+                        style: "thin",
+                        color: { argb: "FFE5D6D6" }
+                    },
+                    right: {
+                        style: "thin",
+                        color: { argb: "FFE5D6D6" }
+                    }
+                };
+
+                cell.alignment = {
+                    vertical: "middle"
+                };
+            });
+
+            celulaTitulo.font = {
+                bold: true,
+                color: { argb: "FF684747" },
+                size: 11
+            };
+
+            celulaValor.font = {
+                bold: true,
+                size: 16,
+                color: { argb: "FF984D4D" }
+            };
+
+            celulaValor.alignment = {
+                horizontal: "center",
+                vertical: "middle"
+            };
+
+            geral.getRow(linha).height = 32;
+        }
+
+            // Cabeçalho da evolução mensal
+            formatarCabecalho(worksheet, 11);
+
+            // Acabamento visual da tabela mensal
+            for (let linha = 12; linha <= 23; linha++) {
+                const row = worksheet.getRow(linha);
+
+                row.eachCell(cell => {
+                    cell.border = {
+                        bottom: {
+                            style: "thin",
+                            color: { argb: "FFE5D6D6" }
+                        }
+                    };
+
+                    cell.alignment = {
+                        vertical: "middle"
+                    };
+
+                    // Linhas alternadas
+                    if (linha % 2 === 0) {
+                        cell.fill = {
+                            type: "pattern",
+                            pattern: "solid",
+                            fgColor: { argb: "FFFAF5F3" }
+                        };
+                    }
+                });
+
+                worksheet.getCell(`B${linha}`).alignment = {
+                    horizontal: "center",
+                    vertical: "middle"
+                };
+            }
+
+            // Altura das linhas
+            worksheet.getRow(11).height = 25;
+
+            for (let linha = 12; linha <= 23; linha++) {
+                worksheet.getRow(linha).height = 21;
+            }
+
+            // Largura das colunas
             worksheet.columns = [
+                { width: 35 },
                 { width: 25 },
-                { width: 25 }
+                { width: 5 },
+                { width: 18 }
             ];
 
-            adicionarGrafico(
-                worksheet,
-                `graficoTurmaAnual${indice}`
-            );
+            // Gráfico da turma
+           adicionarGrafico(
+    worksheet,
+    `graficoTurmaAnual${indice}`,
+    3,
+    1,
+    520,
+    300
+);
         });
+
+
+        // ABA DE ANÁLISE DE FREQUÊNCIA
+        const analise = workbook.addWorksheet("Análise de frequência");
+
+        // Título
+        analise.addRow(["ANÁLISE ANUAL DE FREQUÊNCIA"]);
+        analise.mergeCells("A1:H1");
+
+        analise.addRow(["Igreja Metodista em São Roque"]);
+        analise.mergeCells("A2:H2");
+
+        analise.addRow(["Ano", filtroAno.value]);
+        analise.addRow([]);
+
+        // Identificar melhor e pior mês
+        const mesesOrdenados = [...resumoAnual].sort(
+            (a, b) => Number(b.presencas) - Number(a.presencas)
+        );
+
+        const melhorMes = mesesOrdenados[0];
+        const piorMes = mesesOrdenados[mesesOrdenados.length - 1];
+
+        analise.addRow(["DESTAQUES DO ANO"]);
+        analise.addRow([
+            "Mês com maior participação",
+            melhorMes?.mes || "-",
+            "Presenças",
+            melhorMes?.presencas || 0
+        ]);
+
+        analise.addRow([
+            "Mês com menor participação",
+            piorMes?.mes || "-",
+            "Presenças",
+            piorMes?.presencas || 0
+        ]);
+
+        analise.addRow([]);
+
+        // Comparativo mensal por turma
+       analise.addRow(["COMPARATIVO MENSAL ENTRE TURMAS"]);
+analise.mergeCells("A9:H9");
+        const cabecalhoAnalise = [
+            "Mês",
+            ...turmas.map(turma => turma.nome),
+            "Total geral"
+        ];
+
+        analise.addRow(cabecalhoAnalise);
+
+        const dadosPorTurma = turmas.map(turma => ({
+            nome: turma.nome,
+            dados: calcularPresencasPorTurma(turma.id)
+        }));
+
+        resumoAnual.forEach(mes => {
+            const linha = [mes.mes];
+            let totalMes = 0;
+
+            dadosPorTurma.forEach(turma => {
+                const registroMes = turma.dados.find(
+                    item => item.mes === mes.mes
+                );
+
+                const quantidade = Number(registroMes?.presencas || 0);
+
+                linha.push(quantidade);
+                totalMes += quantidade;
+            });
+
+            linha.push(totalMes);
+            analise.addRow(linha);
+        });
+
+        // Total anual por turma
+        const linhaTotal = ["TOTAL ANUAL"];
+
+        dadosPorTurma.forEach(turma => {
+            const total = turma.dados.reduce(
+                (soma, item) => soma + Number(item.presencas || 0),
+                0
+            );
+
+            linhaTotal.push(total);
+        });
+
+        linhaTotal.push(totalPresencas);
+        analise.addRow(linhaTotal);
+
+        // Formatação
+        analise.getCell("A1").font = {
+            bold: true,
+            size: 16,
+            color: { argb: "FF984D4D" }
+        };
+
+        analise.getCell("A2").font = {
+            bold: true,
+            color: { argb: "FF984D4D" }
+        };
+
+        formatarCabecalho(analise, 5);
+        formatarCabecalho(analise, 9);
+
+        const ultimaColuna = turmas.length + 2;
+
+        for (let linha = 10; linha <= 21; linha++) {
+            analise.getRow(linha).eachCell(cell => {
+                cell.border = {
+                    bottom: {
+                        style: "thin",
+                        color: { argb: "FFE5D6D6" }
+                    }
+                };
+
+                if (linha % 2 === 0) {
+                    cell.fill = {
+                        type: "pattern",
+                        pattern: "solid",
+                        fgColor: { argb: "FFFAF5F3" }
+                    };
+                }
+            });
+        }
+
+        // Destaque do total anual
+        const linhaTotalAnual = analise.getRow(22);
+
+        linhaTotalAnual.eachCell(cell => {
+            cell.font = {
+                bold: true,
+                color: { argb: "FF984D4D" }
+            };
+
+            cell.fill = {
+                type: "pattern",
+                pattern: "solid",
+                fgColor: { argb: "FFF5EEEE" }
+            };
+        });
+
+        // Largura das colunas
+        analise.getColumn(1).width = 25;
+
+        for (let coluna = 2; coluna <= ultimaColuna; coluna++) {
+            analise.getColumn(coluna).width = 22;
+        }
+                // Gráfico comparativo das turmas
+        adicionarGrafico(
+            analise,
+            "graficoComparativoTurmas",
+            0,
+            25,
+            800,
+            400
+        );
 
         // ABA DE PRESENÇAS DETALHADAS
         const detalhadas = workbook.addWorksheet(
@@ -1214,6 +1823,7 @@ btnConsultarAnual.addEventListener("click", async () => {
 
         renderizarGraficoGeralAnual();
 renderizarGraficosTurmasAnuais();
+renderizarGraficoComparativoTurmas();
         btnExcelAnual.disabled = false;
 
     } catch (erro) {
