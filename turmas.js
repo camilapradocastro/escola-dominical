@@ -3,7 +3,6 @@ const formProfessor = document.getElementById("formProfessor");
 const formResponsavel = document.getElementById("formResponsavel");
 
 const nomeProfessor = document.getElementById("nomeProfessor");
-const nascimentoProfessor = document.getElementById("nascimentoProfessor");
 
 const turmaSelecionada = document.getElementById("turmaSelecionada");
 const professorSelecionado = document.getElementById("professorSelecionado");
@@ -115,7 +114,7 @@ async function carregarDados() {
             .order("nome"),
 
         supabaseClient.from("professores")
-            .select("id, nome, nascimento, ativo")
+            .select("id, nome, ativo")
             .order("nome"),
 
         supabaseClient.from("alunos")
@@ -169,14 +168,12 @@ function carregarProfessores() {
 formProfessor.addEventListener("submit", async event => {
     event.preventDefault();
 
-    const nome = nomeProfessor.value.trim();
-    const nascimento = nascimentoProfessor.value;
+   const nome = nomeProfessor.value.trim();
 
-    if (!nome || !nascimento) {
-        alert("Preencha todos os campos.");
-        return;
-    }
-
+if (!nome) {
+    alert("Digite o nome do professor.");
+    return;
+}
     const botao = formProfessor.querySelector('button[type="submit"]');
     botao.disabled = true;
 
@@ -186,14 +183,13 @@ formProfessor.addEventListener("submit", async event => {
         if (professorEmEdicao) {
             resultado = await supabaseClient
                 .from("professores")
-                .update({ nome, nascimento })
+                .update({ nome })
                 .eq("id", professorEmEdicao);
         } else {
             resultado = await supabaseClient
                 .from("professores")
                 .insert({
                     nome,
-                    nascimento,
                     ativo: true
                 });
         }
@@ -226,7 +222,6 @@ function editarProfessor(id) {
     professorEmEdicao = professor.id;
 
     nomeProfessor.value = professor.nome;
-    nascimentoProfessor.value = professor.nascimento;
 
     formProfessor.querySelector('button[type="submit"]').textContent =
         "Salvar alterações";
@@ -317,9 +312,6 @@ function mostrarProfessores() {
         const celulaNome = document.createElement("td");
         celulaNome.textContent = professor.nome;
 
-        const celulaNascimento = document.createElement("td");
-        celulaNascimento.textContent = formatarData(professor.nascimento);
-
         const celulaAcoes = document.createElement("td");
 
         const botaoEditar = document.createElement("button");
@@ -334,7 +326,7 @@ function mostrarProfessores() {
         );
 
         celulaAcoes.append(botaoEditar, botaoStatus);
-        linha.append(celulaNome, celulaNascimento, celulaAcoes);
+        linha.append(celulaNome, celulaAcoes);
 
         listaProfessores.appendChild(linha);
     });
