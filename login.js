@@ -103,7 +103,7 @@ linkRecuperar.addEventListener("click", async function(event) {
             email,
             {
                 redirectTo:
-                    window.location.origin + "/recuperar-senha.html"
+    new URL("recuperar-senha.html", window.location.href).href
             }
         );
 

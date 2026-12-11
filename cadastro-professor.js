@@ -43,7 +43,7 @@ formCadastro.addEventListener("submit", async function(event) {
                 data: {
                     nome: nome
                 },
-                emailRedirectTo: window.location.origin + "/login.html"
+               emailRedirectTo: new URL("login.html", window.location.href).href
             }
         });
 
