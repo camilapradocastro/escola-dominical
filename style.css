@@ -156,3 +156,17 @@ header a[href="login.html"]:hover {
 header a[href="login.html"] {
     margin-left: auto;
 }
+.botao-professor {
+    display: inline-block;
+    background-color: #984D4D;
+    color: #ffffff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.botao-professor:hover {
+    background-color: #783b3b;
+}
