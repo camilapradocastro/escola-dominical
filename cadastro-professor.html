@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro de Professor | Escola Dominical</title>
+
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="cruz.png" alt="Cruz e Chama da Igreja Metodista">
+
+            <div>
+                <h1>Escola Dominical</h1>
+                <p>Igreja Metodista em São Roque</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="login-container">
+
+        <section class="login-card">
+
+            <p class="subtitulo">CADASTRO DE PROFESSORES</p>
+
+            <h2>Solicitar acesso</h2>
+
+            <p class="descricao">
+                Preencha seus dados para solicitar acesso ao sistema.
+                Seu cadastro precisará ser aprovado por um administrador.
+            </p>
+
+            <form id="formCadastro">
+
+                <label for="nome">Nome completo</label>
+                <input
+                    type="text"
+                    id="nome"
+                    placeholder="Digite seu nome completo"
+                    required
+                >
+
+                <label for="email">E-mail</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Digite seu e-mail"
+                    required
+                >
+
+                <label for="senha">Senha</label>
+                <input
+                    type="password"
+                    id="senha"
+                    placeholder="Crie uma senha"
+                    minlength="8"
+                    required
+                >
+
+                <label for="confirmarSenha">Confirmar senha</label>
+                <input
+                    type="password"
+                    id="confirmarSenha"
+                    placeholder="Digite a senha novamente"
+                    minlength="8"
+                    required
+                >
+
+                <button type="submit" id="botaoCadastro">
+                    Solicitar cadastro
+                </button>
+
+                <p id="mensagemCadastro" role="alert"></p>
+
+            </form>
+
+            <a href="login.html" class="voltar">
+                Voltar ao login
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Escola Dominical © 2026</p>
+        <p>Igreja Metodista em São Roque</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="cadastro-professor.js"></script>
+
+</body>
+</html>

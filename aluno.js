@@ -86,7 +86,9 @@ async function carregarTurmas() {
 async function carregarAlunos() {
     const { data, error } = await supabaseClient
         .from("alunos")
-        .select("id, nome, turma_id, ativo")
+        
+.select("id, nome, turma_id, ativo, status")
+
         .order("nome");
 
     if (error) {
@@ -95,13 +97,14 @@ async function carregarAlunos() {
         return;
     }
 
-    alunos = (data || []).map(aluno => ({
-        id: aluno.id,
-        nome: aluno.nome,
-        turmaId: aluno.turma_id,
-        turma: turmas.find(t => t.id === aluno.turma_id)?.nome || "",
-        status: aluno.ativo ? "Ativo" : "Inativo"
-    }));
+  
+alunos = (data || []).map(aluno => ({
+    id: aluno.id,
+    nome: aluno.nome,
+    turmaId: aluno.turma_id,
+    turma: turmas.find(t => t.id === aluno.turma_id)?.nome || "",
+    status: aluno.status || "Pendente"
+}));
 
     mostrarAlunos();
 }

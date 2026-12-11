@@ -170,12 +170,16 @@ btnAbrir.addEventListener("click", async () => {
 
         await carregarChamada();
 
-    } catch (error) {
-        console.error("Erro ao abrir chamada:", error);
+  } catch (error) {
+    console.error("Erro ao abrir chamada:", error);
 
+    if (error.code === "23505") {
+        mensagemChamada.textContent =
+            "Já existe uma chamada registrada para esta data.";
+    } else {
         mensagemChamada.textContent =
             "Não foi possível abrir a chamada: " + error.message;
-
+    }
     } finally {
         btnAbrir.disabled = false;
     }
