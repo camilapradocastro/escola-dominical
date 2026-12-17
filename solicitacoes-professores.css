@@ -1,0 +1,276 @@
+
+/* CONFIGURAÇÃO GERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #F7F5EF;
+    color: #984D4D;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* CABEÇALHO */
+
+header.cabecalho {
+    background: #984D4D;
+    width: 100%;
+    min-height: 90px;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+header.cabecalho .logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #FFFFFF;
+}
+
+header.cabecalho .logo img {
+    display: block;
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+header.cabecalho .logo h1 {
+    color: #FFFFFF;
+    font-size: 23px;
+    margin: 0;
+}
+
+header.cabecalho .logo p {
+    color: #FFFFFF;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+header.cabecalho > a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+header.cabecalho > a:hover {
+    text-decoration: underline;
+}
+
+/* CONTEÚDO */
+
+main.container {
+    width: 85%;
+    max-width: 1200px;
+    margin: 50px auto;
+    flex: 1;
+}
+
+.titulo {
+    margin-bottom: 30px;
+}
+
+.subtitulo {
+    color: #A77A42;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.titulo h2 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.titulo p:last-child {
+    color: #777777;
+}
+
+/* INDICADORES */
+
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.indicador {
+    background: #FFFFFF;
+    border: 1px solid #E8DFD7;
+    border-radius: 10px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.indicador span {
+    color: #777777;
+    font-size: 14px;
+}
+
+.indicador strong {
+    font-size: 30px;
+}
+
+/* LISTAGEM */
+
+.lista-alunos {
+    background: #FFFFFF;
+    border: 1px solid #E8DFD7;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.lista-alunos h3 {
+    font-size: 21px;
+    margin-bottom: 22px;
+}
+
+.cabecalho-lista {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.tabela-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabela-container table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+.tabela-container th,
+.tabela-container td {
+    padding: 15px 12px;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid #EEE7E2;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.tabela-container th {
+    color: #984D4D;
+    background: #F8F4F1;
+}
+
+.tabela-container td {
+    color: #555555;
+}
+
+.tabela-container td:last-child {
+    text-align: center;
+}
+
+/* STATUS */
+
+.status-pendente,
+.status-aprovada,
+.status-recusada {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.status-pendente {
+    background: #F8EBD5;
+    color: #946B2D;
+}
+
+.status-aprovada {
+    background: #E2EFE4;
+    color: #376442;
+}
+
+.status-recusada {
+    background: #F5E4E4;
+    color: #984D4D;
+}
+
+/* BOTÕES */
+
+.tabela-container button {
+    background: #984D4D;
+    color: #FFFFFF;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+}
+
+.tabela-container button:hover {
+    background: #793B3B;
+}
+
+/* MENSAGEM VAZIA */
+
+#mensagemVazia {
+    text-align: center;
+    color: #888888;
+    padding: 25px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* RODAPÉ */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777777;
+    font-size: 12px;
+    margin-top: auto;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+    main.container {
+        width: 92%;
+        margin: 30px auto;
+    }
+
+    header.cabecalho {
+        padding: 18px 5%;
+        gap: 15px;
+    }
+
+    header.cabecalho .logo h1 {
+        font-size: 17px;
+    }
+
+    header.cabecalho .logo img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .indicadores {
+        grid-template-columns: 1fr;
+    }
+
+    .titulo h2 {
+        font-size: 30px;
+    }
+}

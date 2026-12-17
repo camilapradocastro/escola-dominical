@@ -224,36 +224,29 @@ btnFechar.addEventListener("click", async () => {
     }
 });
 
+
 async function consultarFrequencia() {
     btnConsultar.disabled = true;
     mensagemFrequencia.textContent = "Consultando registros...";
     listaFrequencia.innerHTML = "";
 
     try {
-        const { data, error } = await supabaseClient
-            .from("presencas")
-            .select(`
-                registrada_em,
-                alunos(nome),
-                turmas(nome),
-                chamadas(data_aula)
-            `)
-            .order("registrada_em", { ascending: false });
+        const { data, error } = await supabaseClient.rpc(
+            "consultar_historico_frequencia_admin"
+        );
 
         if (error) throw error;
 
-        // Aplica os filtros selecionados
-        const registros = data.filter(registro => {
+        // Aplica os filtros selecionados.
+        const registros = (data || []).filter(registro => {
             const correspondeTurma =
                 !filtroTurma.value ||
-                registro.turmas?.nome &&
-                registro.turmas.nome &&
-                registro.turmas.nome ===
+                registro.turma ===
                 filtroTurma.options[filtroTurma.selectedIndex].textContent;
 
             const correspondeData =
                 !filtroData.value ||
-                registro.chamadas?.data_aula === filtroData.value;
+                registro.data_aula === filtroData.value;
 
             return correspondeTurma && correspondeData;
         });
@@ -261,7 +254,9 @@ async function consultarFrequencia() {
         if (registros.length === 0) {
             listaFrequencia.innerHTML = `
                 <tr>
-                    <td colspan="4">Nenhuma presença encontrada.</td>
+                    <td colspan="6">
+                        Nenhum registro encontrado.
+                    </td>
                 </tr>
             `;
 
@@ -272,27 +267,25 @@ async function consultarFrequencia() {
         registros.forEach(registro => {
             const linha = document.createElement("tr");
 
-            const nome = registro.alunos?.nome || "Participante";
-            const turma = registro.turmas?.nome || "-";
-            const data = registro.chamadas?.data_aula || "-";
-
-            const horario = registro.registrada_em
-                ? new Date(registro.registrada_em).toLocaleTimeString(
+            const horario = registro.horario_registro
+                ? new Date(registro.horario_registro).toLocaleTimeString(
                     "pt-BR",
                     { hour: "2-digit", minute: "2-digit" }
                 )
                 : "-";
 
             const valores = [
-                nome,
-                turma,
-                formatarData(data),
-                horario
+                registro.aluno,
+                registro.turma || "-",
+                formatarData(registro.data_aula),
+                horario,
+                registro.status,
+                registro.origem
             ];
 
             valores.forEach(valor => {
                 const celula = document.createElement("td");
-                celula.textContent = valor;
+                celula.textContent = valor ?? "-";
                 linha.appendChild(celula);
             });
 
@@ -300,23 +293,26 @@ async function consultarFrequencia() {
         });
 
         mensagemFrequencia.textContent =
-            `${registros.length} presença(s) encontrada(s).`;
+            `${registros.length} registro(s) encontrado(s).`;
 
     } catch (error) {
         console.error("Erro ao consultar frequência:", error);
 
         mensagemFrequencia.textContent =
-            "Não foi possível carregar as presenças.";
+            "Não foi possível carregar as frequências: " + error.message;
 
         listaFrequencia.innerHTML = `
             <tr>
-                <td colspan="4">Erro ao consultar os registros.</td>
+                <td colspan="6">
+                    Erro ao consultar os registros.
+                </td>
             </tr>
         `;
     } finally {
         btnConsultar.disabled = false;
     }
 }
+
 
 btnConsultar.addEventListener("click", consultarFrequencia);
 

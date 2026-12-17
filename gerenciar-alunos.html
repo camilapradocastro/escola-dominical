@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gerenciar Alunos | Escola Dominical</title>
+
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="gerenciar-alunos.css">
+</head>
+
+<body>
+
+    <header class="admin-header">
+        <div class="logo">
+            <img src="cruz.png" alt="Cruz e Chama">
+
+            <div>
+                <h1>Escola Dominical</h1>
+                <p>Igreja Metodista em São Roque</p>
+            </div>
+        </div>
+
+        <a href="admin.html" class="voltar">Voltar ao painel</a>
+    </header>
+
+    <main class="container">
+
+        <section class="boas-vindas">
+            <p class="subtitulo">ÁREA ADMINISTRATIVA</p>
+            <h2>Gerenciamento de alunos</h2>
+            <p>Consulte os alunos cadastrados e organize suas turmas.</p>
+        </section>
+
+        <section class="resumo">
+            <div class="card-resumo">
+                <span>Total de alunos</span>
+                <strong id="totalAlunos">--</strong>
+            </div>
+
+            <div class="card-resumo">
+                <span>Alunos sem turma</span>
+                <strong id="alunosSemTurma">--</strong>
+            </div>
+        </section>
+
+        <section class="gerenciamento">
+
+            <div class="filtros">
+                <input
+                    type="search"
+                    id="buscarAluno"
+                    placeholder="Buscar aluno pelo nome..."
+                >
+
+                <select id="filtroTurma">
+                    <option value="">Todas as turmas</option>
+                </select>
+            </div>
+
+            <div class="tabela-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Nascimento</th>
+                            <th>Sexo</th>
+                            <th>Turmas</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaAlunos">
+                        <tr>
+                            <td colspan="5">Carregando alunos...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+<section class="gerenciamento gerenciamento-visitantes">
+
+    <div class="boas-vindas">
+        <h2>Gerenciamento de visitantes</h2>
+        <p>Consulte os visitantes e promova-os a alunos quando começarem a frequentar regularmente.</p>
+    </div>
+
+    <div class="filtros">
+        <input
+            type="search"
+            id="buscarVisitante"
+            placeholder="Buscar visitante pelo nome..."
+        >
+    </div>
+
+    <div class="tabela-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Nascimento</th>
+                    <th>Sexo</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody id="listaVisitantes">
+                <tr>
+                    <td colspan="4">Carregando visitantes...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+<!-- Modal para promover visitante -->
+<div id="modalPromoverVisitante" class="modal-turmas">
+    <div class="conteudo-modal">
+
+        <button
+            type="button"
+            class="fechar-modal"
+            onclick="fecharModalPromocao()">×</button>
+
+        <h2>Promover visitante a aluno</h2>
+
+        <p id="nomeVisitanteModal"></p>
+
+        <p>Selecione uma ou duas turmas:</p>
+
+        <div id="turmasPromocao"></div>
+
+        <button type="button" id="btnConfirmarPromocao">
+            Confirmar promoção
+        </button>
+
+        <p id="mensagemPromocao"></p>
+
+    </div>
+</div>
+
+
+        <!-- Janela de gerenciamento de turmas -->
+        <div id="modalTurmas" class="modal-turmas">
+            <div class="conteudo-modal">
+
+                <button type="button" class="fechar-modal"
+                    onclick="fecharModalTurmas()">×</button>
+
+                <h2>Gerenciar turmas</h2>
+
+                <p id="nomeAlunoModal"></p>
+
+                <div class="turmas-selecionadas">
+                    <h3>Turmas atuais</h3>
+                    <div id="listaTurmasAluno"></div>
+                </div>
+
+                <div class="adicionar-turma">
+                    <h3>Adicionar turma</h3>
+
+                    <select id="selecionarNovaTurma">
+                        <option value="">Selecione uma turma</option>
+                    </select>
+
+                    <button type="button" id="btnAdicionarTurma">
+                        Adicionar
+                    </button>
+                </div>
+
+                <p id="mensagemModal"></p>
+
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Escola Dominical © 2026</p>
+        <p>Igreja Metodista em São Roque</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="gerenciar-alunos.js"></script>
+
+</body>
+</html>
+    

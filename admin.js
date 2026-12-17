@@ -3,7 +3,7 @@ async function carregarResumo() {
     const totalAlunos = document.getElementById("totalAlunos");
     const totalTurmas = document.getElementById("totalTurmas");
     const totalPresencas = document.getElementById("totalPresencas");
-
+const totalSolicitacoes = document.getElementById("totalSolicitacoes");
     const { data: { user }, error: erroLogin } =
         await supabaseClient.auth.getUser();
 
@@ -51,6 +51,18 @@ async function carregarResumo() {
 
     // Presenças do mês serão conectadas posteriormente
     totalPresencas.textContent = "--";
+    // Conta solicitações de professores pendentes
+const { count: quantidadeSolicitacoes, error: erroSolicitacoes } =
+    await supabaseClient
+        .from("solicitacoes_professores")
+        .select("*", { count: "exact", head: true })
+        .eq("status", "pendente");
+
+if (erroSolicitacoes) {
+    console.error("Erro ao contar solicitações:", erroSolicitacoes);
+} else {
+    totalSolicitacoes.textContent = quantidadeSolicitacoes;
+}
 }
 
 carregarResumo();

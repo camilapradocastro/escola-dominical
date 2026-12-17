@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Área do Professor | Escola Dominical</title>
+
+    <link rel="stylesheet" href="area-professor.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="cruz.png" alt="Cruz e Chama da Igreja Metodista">
+
+            <div>
+                <h1>Escola Dominical</h1>
+                <p>Igreja Metodista em São Roque</p>
+            </div>
+        </div>
+
+        <button id="btnSair">Sair</button>
+    </header>
+
+    <main class="container">
+
+        <section class="boas-vindas">
+            <p class="subtitulo">ÁREA DO PROFESSOR</p>
+
+            <h2 id="nomeProfessor">Carregando...</h2>
+
+            <p>Bem-vindo(a)! Aqui você pode acompanhar suas turmas e as frequências dos alunos.</p>
+        </section>
+
+        <section class="turmas-section">
+
+            <h2>Minhas turmas</h2>
+
+            <div id="listaTurmas">
+                <p>Carregando suas turmas...</p>
+            </div>
+
+            <p id="mensagemTurmas" role="alert"></p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Escola Dominical © 2026</p>
+        <p>Igreja Metodista em São Roque</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="area-professor.js"></script>
+
+</body>
+</html>

@@ -182,3 +182,30 @@ footer {
         font-size: 21px;
     }
 }
+
+.sugestoes {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.item-sugestao {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e5dada;
+    border-radius: 8px;
+    background: #fff;
+    color: #333;
+    text-align: left;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.item-sugestao:hover {
+    background: #f7f0ed;
+}
+
+[hidden] {
+    display: none !important;
+}

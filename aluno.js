@@ -103,7 +103,8 @@ alunos = (data || []).map(aluno => ({
     nome: aluno.nome,
     turmaId: aluno.turma_id,
     turma: turmas.find(t => t.id === aluno.turma_id)?.nome || "",
-    status: aluno.status || "Pendente"
+    ativo: aluno.ativo,
+    status: aluno.ativo ? "Ativo" : (aluno.status || "Pendente")
 }));
 
     mostrarAlunos();
@@ -274,7 +275,7 @@ async function alterarStatus(id) {
 
     if (!aluno) return;
 
-    const novoStatus = aluno.status === "Ativo" ? false : true;
+    const novoStatus = !aluno.ativo;
 
     const confirmar = confirm(
         `Deseja realmente ${novoStatus ? "ativar" : "inativar"} o aluno ${aluno.nome}?`
@@ -284,7 +285,10 @@ async function alterarStatus(id) {
 
     const { error } = await supabaseClient
         .from("alunos")
-        .update({ ativo: novoStatus })
+        .update({
+            ativo: novoStatus,
+            status: novoStatus ? "Ativo" : "Inativo"
+        })
         .eq("id", id);
 
     if (error) {
@@ -294,6 +298,8 @@ async function alterarStatus(id) {
     }
 
     await carregarAlunos();
+
+    alert(`Aluno ${novoStatus ? "ativado" : "inativado"} com sucesso!`);
 }
 
 // Limpa formulário

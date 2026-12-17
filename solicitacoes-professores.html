@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Solicitações de Professores | Escola Dominical</title>
+
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="solicitacoes-professores.css">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+
+        <div class="logo">
+            <img src="cruz.png" alt="Cruz e Chama">
+
+            <div>
+                <h1>Escola Dominical</h1>
+                <p>Igreja Metodista em São Roque</p>
+            </div>
+        </div>
+
+        <a href="admin.html">Voltar ao painel</a>
+
+    </header>
+
+    <main class="container">
+
+        <section class="titulo">
+
+            <p class="subtitulo">ÁREA ADMINISTRATIVA</p>
+
+            <h2>Solicitações de professores</h2>
+
+            <p>
+                Analise os pedidos de cadastro e gerencie
+                o acesso dos professores às turmas.
+            </p>
+
+        </section>
+
+        <section class="indicadores">
+
+            <div class="indicador">
+                <span>Solicitações pendentes</span>
+                <strong id="totalPendentes">--</strong>
+            </div>
+
+            <div class="indicador">
+                <span>Solicitações analisadas</span>
+                <strong id="totalAnalisadas">--</strong>
+            </div>
+
+        </section>
+
+        <section class="lista-alunos">
+
+            <div class="cabecalho-lista">
+                <h3>Pedidos recebidos</h3>
+            </div>
+
+            <div class="tabela-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>E-mail</th>
+                            <th>Data da solicitação</th>
+                            <th>Status</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaSolicitacoes">
+                    </tbody>
+
+                </table>
+
+                <p id="mensagemVazia" hidden>
+                    Nenhuma solicitação encontrada.
+                </p>
+
+            </div>
+
+        </section>
+        <!-- Formulário de análise da solicitação -->
+        <section id="areaAnalise" class="lista-alunos" hidden>
+
+            <div class="cabecalho-lista">
+                <h3>Analisar solicitação</h3>
+            </div>
+
+            <div class="formulario-analise">
+
+                <p><strong>Nome:</strong> <span id="nomeSolicitante"></span></p>
+
+                <p><strong>E-mail:</strong> <span id="emailSolicitante"></span></p>
+
+                <input type="hidden" id="idSolicitacao">
+
+                <div class="campo-formulario">
+                    <label for="professorSelecionado">
+                        Vincular ao cadastro de professor:
+                    </label>
+
+                    <select id="professorSelecionado" required>
+                        <option value="">Selecione um professor</option>
+                    </select>
+                </div>
+
+                <div class="campo-formulario">
+                    <p><strong>Turmas que este professor poderá acessar:</strong></p>
+
+                    <div id="listaTurmas">
+                        Carregando turmas...
+                    </div>
+                </div>
+
+                <div class="acoes-analise">
+                    <button type="button" id="botaoAprovar">
+                        Aprovar solicitação
+                    </button>
+
+                    <button type="button" id="botaoRecusar">
+                        Recusar solicitação
+                    </button>
+
+                    <button type="button" id="botaoCancelar">
+                        Cancelar
+                    </button>
+                </div>
+
+                <p id="mensagemAnalise"></p>
+
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>Escola Dominical © 2026</p>
+        <p>Igreja Metodista em São Roque</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="solicitacoes-professores.js"></script>
+
+</body>
+</html>

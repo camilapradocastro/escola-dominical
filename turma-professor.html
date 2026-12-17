@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Turma | Escola Dominical</title>
+    <link rel="stylesheet" href="area-professor.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="cruz.png" alt="Cruz e Chama da Igreja Metodista">
+            <div>
+                <h1>Escola Dominical</h1>
+                <p>Igreja Metodista em São Roque</p>
+            </div>
+        </div>
+
+        <button id="btnSair">Sair</button>
+    </header>
+
+    <main class="container">
+
+        <a href="area-professor.html" class="voltar-turma">
+            ← Voltar para minhas turmas
+        </a>
+
+        <section class="boas-vindas">
+            <p class="subtitulo">ÁREA DO PROFESSOR</p>
+            <h2 id="nomeTurma">Carregando turma...</h2>
+            <p>Consulte os alunos e acompanhe a frequência das aulas.</p>
+        </section>
+
+<section class="turmas-section secao-adicionar-aluno">
+
+    <h2>Alunos da turma</h2>
+
+    <p>
+        Pesquise alunos já cadastrados para adicioná-los
+        a esta turma.
+    </p>
+
+    <div class="consulta-frequencia">
+        <div class="campo-data">
+            <label for="buscarAluno">Nome do aluno</label>
+
+            <input
+                type="search"
+                id="buscarAluno"
+                placeholder="Digite o nome do aluno..."
+            >
+        </div>
+
+        <button type="button" id="btnBuscarAluno">
+            Buscar alunos
+        </button>
+    </div>
+
+    <p id="mensagemBuscaAluno" role="alert"></p>
+
+    <div id="resultadoBuscaAluno"></div>
+
+</section>
+
+        <section class="turmas-section">
+
+            <h2>Frequência da turma</h2>
+
+            <div class="consulta-frequencia">
+
+                <div class="campo-data">
+                    <label for="seletorChamada">Selecione a data da aula</label>
+
+                    <select id="seletorChamada">
+                        <option value="">Carregando chamadas...</option>
+                    </select>
+                </div>
+
+                <button id="btnConsultarChamada" type="button">
+                    Consultar frequência
+                </button>
+
+            </div>
+
+            <p id="mensagemAlunos" role="alert"></p>
+
+            <div id="listaAlunos">
+                <p>Selecione uma data para consultar a frequência.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Escola Dominical © 2026</p>
+        <p>Igreja Metodista em São Roque</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="turma-professor.js"></script>
+
+</body>
+</html>

@@ -92,15 +92,18 @@ async function carregarFiltros() {
 }
 
 // Busca todos os registros de presença
+
 async function buscarPresencas() {
     const { data, error } = await supabaseClient
         .from("presencas")
         .select(`
             id,
             aluno_id,
+            visitante_id,
             turma_id,
             registrada_em,
-            alunos(nome),
+            alunos(nome, sexo),
+            visitantes(nome, sexo),
             turmas(nome),
             chamadas(data_aula)
         `)
@@ -113,6 +116,7 @@ async function buscarPresencas() {
 
     return data || [];
 }
+
 
 // Formata data para exibição
 function formatarData(data) {
@@ -134,7 +138,29 @@ function filtrarPeriodo(registros, dataInicial, dataFinal) {
         return true;
     });
 }
+// Conta as participações masculinas e femininas por turma
+function contarParticipacoesPorSexo(registros) {
+    return turmas.map(turma => {
+        const registrosTurma = registros.filter(
+            registro => registro.turma_id === turma.id
+        );
 
+        const masculino = registrosTurma.filter(registro =>
+            (registro.alunos?.sexo || registro.visitantes?.sexo) === "masculino"
+        ).length;
+
+        const feminino = registrosTurma.filter(registro =>
+            (registro.alunos?.sexo || registro.visitantes?.sexo) === "feminino"
+        ).length;
+
+        return {
+            turma: turma.nome,
+            masculino,
+            feminino,
+            total: masculino + feminino
+        };
+    });
+}
 async function calcularResumoMensal(mesSelecionado) {
 
     const primeiroDia = `${mesSelecionado}-01`;
@@ -212,7 +238,7 @@ const frequenciaDomingos = datasUnicas.map(dataAula => {
     };
 });
 
-
+const participacoesSexoTurmas = contarParticipacoesPorSexo(dadosMensal);
     resumoMensal = {
         mes: mesSelecionado,
         totalAlunos,
@@ -222,6 +248,16 @@ const frequenciaDomingos = datasUnicas.map(dataAula => {
         frequenciaTurmas,
         frequenciaDomingos
     };
+    resumoMensal = {
+    mes: mesSelecionado,
+    totalAlunos,
+    totalAulas,
+    totalPresencas,
+    percentualGeral: percentualGeral.toFixed(1),
+    frequenciaTurmas,
+    frequenciaDomingos,
+    participacoesSexoTurmas
+};
 
     return resumoMensal;
 }
@@ -240,7 +276,7 @@ async function calcularResumoAnual() {
         const dataAula = registro.chamadas?.data_aula;
         return dataAula && dataAula.startsWith(`${ano}-`);
     });
-
+const participacoesSexoAnuais = contarParticipacoesPorSexo(dadosAnuais);
     const nomesMeses = [
         "Janeiro", "Fevereiro", "Março", "Abril",
         "Maio", "Junho", "Julho", "Agosto",
@@ -418,23 +454,48 @@ function renderizarGraficosTurmasAnuais() {
             }
         );
 
-         graficosAnuais.push(grafico);
+        
+                        graficosAnuais.push(grafico);
     });
 }
 
+// Próxima função
 function renderizarGraficoGeralAnual() {
-    // Limpa gráficos anteriores
-    graficosAnuais.forEach(grafico => grafico.destroy());
-    graficosAnuais = [];
 
+    // Limpa gráficos anteriores
     resultadoAnual.innerHTML = `
+        <div class="card-relatorio">
+            <h3>Participações por sexo e turma</h3>
+
+            <table class="tabela-relatorio">
+                <thead>
+                    <tr>
+                        <th>Turma</th>
+                        <th>Masculino</th>
+                        <th>Feminino</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${contarParticipacoesPorSexo(dadosAnuais).map(item => `
+                        <tr>
+                            <td>${escaparHTML(item.turma)}</td>
+                            <td>${item.masculino}</td>
+                            <td>${item.feminino}</td>
+                            <td>${item.total}</td>
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>
+        </div>
+
         <div class="card-relatorio">
             <h3>Presenças gerais por mês</h3>
             <div style="position: relative; width: 100%; height: 350px;">
                 <canvas id="graficoGeralAnual"></canvas>
             </div>
         </div>
-    `;
+       `;
 
     const grafico = new Chart(
         document.getElementById("graficoGeralAnual"),
@@ -482,6 +543,7 @@ function renderizarGraficoGeralAnual() {
 
     graficosAnuais.push(grafico);
 }
+
 function montarTabela(registros) {
     if (registros.length === 0) {
         return "<p>Nenhuma presença encontrada para os filtros selecionados.</p>";
@@ -501,7 +563,9 @@ function montarTabela(registros) {
     `;
 
     registros.forEach(registro => {
-        const aluno = registro.alunos?.nome || "Aluno não identificado";
+       const aluno = registro.alunos?.nome ||
+              registro.visitantes?.nome ||
+              "Aluno não identificado";
         const turma = registro.turmas?.nome || "Turma não identificada";
         const dataAula = registro.chamadas?.data_aula || "";
         const horario = registro.registrada_em
@@ -518,13 +582,15 @@ function montarTabela(registros) {
         `;
     });
 
-    html += "</tbody></table>";
+    html += `
+        </tbody>
+        </table>
+    `;
 
     html += `<p><strong>Total de presenças: ${registros.length}</strong></p>`;
 
     return html;
 }
-
 // Protege os textos exibidos na tabela
 function escaparHTML(texto) {
     return String(texto).replace(/[&<>"']/g, caractere => ({
@@ -661,7 +727,28 @@ document.getElementById("btnConsultarMensal").addEventListener("click", async ()
                     `).join("")}
                 </tbody>
             </table>
+<h4>Participações por sexo e turma</h4>
 
+<table class="tabela-relatorio">
+    <thead>
+        <tr>
+            <th>Turma</th>
+            <th>Masculino</th>
+            <th>Feminino</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        ${resumoMensal.participacoesSexoTurmas.map(item => `
+            <tr>
+                <td>${escaparHTML(item.turma)}</td>
+                <td>${item.masculino}</td>
+                <td>${item.feminino}</td>
+                <td>${item.total}</td>
+            </tr>
+        `).join("")}
+    </tbody>
+</table>
             <h4>Frequência por domingo</h4>
 
             <table class="tabela-relatorio">
@@ -861,7 +948,19 @@ resumoMensal.frequenciaDomingos.forEach(item => {
 });
 
         });
+// Participações por sexo e turma
+resumo.push([]);
+resumo.push(["PARTICIPAÇÕES POR SEXO E TURMA"]);
+resumo.push(["Turma", "Masculino", "Feminino", "Total"]);
 
+resumoMensal.participacoesSexoTurmas.forEach(item => {
+    resumo.push([
+        item.turma,
+        item.masculino,
+        item.feminino,
+        item.total
+    ]);
+});
         const planilhaResumo = XLSX.utils.aoa_to_sheet(resumo);
 
 // Centraliza números e percentuais no resumo
@@ -1236,7 +1335,56 @@ async function exportarExcelAnual() {
                 turma.participacao
             ]);
         });
+// Participações por sexo e turma
+geral.addRow([]);
 
+const linhaTituloSexo = geral.rowCount + 1;
+
+geral.addRow(["PARTICIPAÇÕES POR SEXO E TURMA"]);
+
+geral.mergeCells(`A${linhaTituloSexo}:D${linhaTituloSexo}`);
+
+const linhaCabecalhoSexo = geral.rowCount + 1;
+
+geral.addRow([
+    "Turma",
+    "Masculino",
+    "Feminino",
+    "Total"
+]);
+
+// Formatação do cabeçalho
+geral.getRow(linhaCabecalhoSexo).eachCell(cell => {
+    cell.font = {
+        bold: true,
+        color: { argb: "FFFFFFFF" }
+    };
+    cell.fill = {
+        type: "pattern",
+        pattern: "solid",
+        fgColor: { argb: "FF984D4D" }
+    };
+    cell.alignment = {
+        horizontal: "center",
+        vertical: "middle"
+    };
+});
+
+// Dados por turma
+contarParticipacoesPorSexo(dadosAnuais).forEach(item => {
+    const linha = geral.addRow([
+        item.turma,
+        item.masculino,
+        item.feminino,
+        item.total
+    ]);
+
+    linha.eachCell((cell, numeroColuna) => {
+        if (numeroColuna > 1) {
+            cell.alignment = { horizontal: "center" };
+        }
+    });
+});
         // Formatação dos títulos
         [1, 2, 3].forEach(linha => {
             geral.mergeCells(`A${linha}:B${linha}`);
@@ -1451,7 +1599,101 @@ adicionarGrafico(geral, "graficoGeralAnual", 3, 1, 520, 300);
             dados.forEach(item => {
                 worksheet.addRow([item.mes, item.presencas]);
             });
+// Participações masculinas e femininas por mês
+worksheet.addRow([]);
 
+const linhaTituloSexo = worksheet.rowCount + 1;
+worksheet.addRow(["PARTICIPAÇÕES POR SEXO"]);
+
+const linhaCabecalhoSexo = worksheet.rowCount + 1;
+worksheet.addRow([
+    "Mês",
+    "Masculino",
+    "Feminino",
+    "Total"
+]);
+
+const mesesAno = [
+    "Janeiro", "Fevereiro", "Março", "Abril",
+    "Maio", "Junho", "Julho", "Agosto",
+    "Setembro", "Outubro", "Novembro", "Dezembro"
+];
+
+let totalMasculino = 0;
+let totalFeminino = 0;
+
+mesesAno.forEach((mes, indice) => {
+    const numeroMes = String(indice + 1).padStart(2, "0");
+
+    const registrosMes = dadosAnuais.filter(registro => {
+        const data = registro.chamadas?.data_aula;
+
+        return registro.turma_id === turma.id &&
+            data?.startsWith(`${filtroAno.value}-${numeroMes}`);
+    });
+
+    const masculino = registrosMes.filter(registro =>
+        (registro.alunos?.sexo || registro.visitantes?.sexo) === "masculino"
+    ).length;
+
+    const feminino = registrosMes.filter(registro =>
+        (registro.alunos?.sexo || registro.visitantes?.sexo) === "feminino"
+    ).length;
+
+    totalMasculino += masculino;
+    totalFeminino += feminino;
+
+    worksheet.addRow([
+        mes,
+        masculino,
+        feminino,
+        masculino + feminino
+    ]);
+});
+
+worksheet.addRow([
+    "TOTAL ANUAL",
+    totalMasculino,
+    totalFeminino,
+    totalMasculino + totalFeminino
+]);
+// Formatação do título
+worksheet.mergeCells(`A${linhaTituloSexo}:D${linhaTituloSexo}`);
+
+worksheet.getCell(`A${linhaTituloSexo}`).font = {
+    bold: true,
+    size: 12,
+    color: { argb: "FF984D4D" }
+};
+
+// Formatação do cabeçalho
+worksheet.getRow(linhaCabecalhoSexo).eachCell(cell => {
+    cell.font = {
+        bold: true,
+        color: { argb: "FFFFFFFF" }
+    };
+
+    cell.fill = {
+        type: "pattern",
+        pattern: "solid",
+        fgColor: { argb: "FF984D4D" }
+    };
+
+    cell.alignment = {
+        horizontal: "center",
+        vertical: "middle"
+    };
+});
+
+// Alinhamento dos valores
+for (let linha = linhaCabecalhoSexo + 1; linha <= worksheet.rowCount; linha++) {
+    for (let coluna = 2; coluna <= 4; coluna++) {
+        worksheet.getRow(linha).getCell(coluna).alignment = {
+            horizontal: "center",
+            vertical: "middle"
+        };
+    }
+}
             // Formatação do título
             worksheet.getCell("A1").font = {
                 bold: true,
@@ -1568,13 +1810,12 @@ adicionarGrafico(geral, "graficoGeralAnual", 3, 1, 520, 300);
             }
 
             // Largura das colunas
-            worksheet.columns = [
-                { width: 35 },
-                { width: 25 },
-                { width: 5 },
-                { width: 18 }
-            ];
-
+worksheet.columns = [
+    { width: 35 }, // Mês
+    { width: 20 }, // Masculino
+    { width: 20 }, // Feminino
+    { width: 18 }  // Total
+];
             // Gráfico da turma
            adicionarGrafico(
     worksheet,

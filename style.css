@@ -170,3 +170,129 @@ header a[href="login.html"] {
 .botao-professor:hover {
     background-color: #783b3b;
 }
+
+/* Acessos do cabeçalho */
+.acessos {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.link-professor {
+    background: white;
+    color: #984D4D;
+    padding: 11px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.link-professor:hover {
+    background: #F7EAEA;
+}
+
+@media (max-width: 700px) {
+    header {
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .acessos {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ========================================
+   CABEÇALHO DA PÁGINA INICIAL
+======================================== */
+
+header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 25px;
+    padding: 22px 8%;
+}
+
+header .logo {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-shrink: 0;
+}
+
+header .logo img {
+    width: 55px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.acessos {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    flex-wrap: nowrap;
+    margin-left: auto;
+}
+
+.acessos a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 12px 20px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.acessos .botao-professor,
+.acessos .link-professor {
+    background: white;
+    color: #984D4D;
+    border: 1px solid white;
+}
+
+.acessos .link-admin {
+    background: transparent;
+    color: white;
+    border: 1px solid rgba(255,255,255,0.7);
+}
+
+.acessos a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+@media (max-width: 850px) {
+    header {
+        flex-direction: column;
+        align-items: center;
+        padding: 22px 5%;
+    }
+
+    .acessos {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 500px) {
+    .acessos a {
+        flex: 1 1 140px;
+        padding: 11px;
+        font-size: 12px;
+    }
+}
