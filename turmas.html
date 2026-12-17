@@ -97,35 +97,34 @@
 
         </section>
 
-        <section class="formulario">
+    <section class="formulario">
+    <h3>Gerenciar turmas dos professores</h3>
 
-            <h3>Definir professor responsável</h3>
+    <p>Adicione ou remova turmas dos professores sem alterar os demais vínculos.</p>
 
-            <form id="formResponsavel">
+    <div class="campo">
+        <label for="professorGerenciar">Professor</label>
+        <select id="professorGerenciar">
+            <option value="">Selecione um professor</option>
+        </select>
+    </div>
 
-                <div class="campo">
-                    <label for="turmaSelecionada">Turma</label>
+    <div class="campo">
+        <label for="turmaAdicionar">Nova turma</label>
+        <select id="turmaAdicionar">
+            <option value="">Selecione uma turma</option>
+        </select>
+    </div>
 
-                    <select id="turmaSelecionada" required>
-                        <option value="">Selecione uma turma</option>
-                    </select>
-                </div>
+    <button type="button" id="btnAdicionarTurmaProfessor">
+        Adicionar turma
+    </button>
 
-                <div class="campo">
-                    <label for="professorSelecionado">Professor</label>
+    <div id="listaTurmasProfessor"></div>
 
-                    <select id="professorSelecionado" required>
-                        <option value="">Selecione um professor</option>
-                    </select>
-                </div>
+    <p id="mensagemTurmasProfessor"></p>
+</section>
 
-                <button type="submit">
-                    Salvar responsável
-                </button>
-
-            </form>
-
-        </section>
 
         <section class="lista-professores">
 

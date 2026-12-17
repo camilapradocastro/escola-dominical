@@ -239,6 +239,17 @@ async function carregarFrequencia() {
         );
 
         if (error) throw error;
+        // Busca visitantes que registraram presença pelo QR Code.
+const { data: visitantes, error: erroVisitantes } =
+    await supabaseClient.rpc(
+        "buscar_visitantes_frequencia_professor",
+        {
+            p_turma_id: turmaAtualId,
+            p_chamada_id: chamadaAtualId
+        }
+    );
+
+if (erroVisitantes) throw erroVisitantes;
 
         const mapaFrequencias = new Map(
             (frequencias || []).map(item => [
@@ -267,12 +278,12 @@ async function carregarFrequencia() {
             : "";
 
         listaAlunos.innerHTML = `
-            <section class="resumo-frequencia">
-                <p>Presentes: ${totalPresentes}</p>
-                <p>Ausentes: ${totalAusentes}</p>
-                <p>Não marcados: ${totalNaoMarcados}</p>
-            </section>
-
+           <section class="resumo-frequencia">
+    <p>Presentes: ${totalPresentes}</p>
+    <p>Ausentes: ${totalAusentes}</p>
+    <p>Não marcados: ${totalNaoMarcados}</p>
+    <p>Visitantes: ${(visitantes || []).length}</p>
+</section>
             <p class="data-frequencia">
                 <strong>Aula selecionada:</strong>
                 ${escaparHTML(dataSelecionada)}
@@ -326,7 +337,47 @@ async function carregarFrequencia() {
                         </div>
                     </article>
                 `;
-            }).join("")}
+                       }).join("")}
+
+            <section class="secao-visitantes">
+                <h2>Visitantes presentes</h2>
+
+                ${
+                    visitantes && visitantes.length > 0
+                    ? visitantes.map(visitante => `
+                        <article class="card-turma">
+                            <h3>
+                                ${escaparHTML(visitante.nome)}
+                            </h3>
+
+                            <p>
+                                <strong>Identificação:</strong>
+                                Visitante
+                            </p>
+
+                            <p class="status-frequencia">
+                                <strong>Frequência:</strong>
+                                Presente · QR Code
+                            </p>
+
+                            <p>
+                                <strong>Horário:</strong>
+                                ${
+                                    visitante.registrada_em
+                                    ? new Date(
+                                        visitante.registrada_em
+                                    ).toLocaleTimeString("pt-BR", {
+                                        hour: "2-digit",
+                                        minute: "2-digit"
+                                    })
+                                    : "-"
+                                }
+                            </p>
+                        </article>
+                    `).join("")
+                    : "<p>Nenhum visitante registrou presença nesta aula.</p>"
+                }
+            </section>
         `;
 
         mensagemAlunos.textContent = "";

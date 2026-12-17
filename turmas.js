@@ -1,11 +1,16 @@
 
 const formProfessor = document.getElementById("formProfessor");
-const formResponsavel = document.getElementById("formResponsavel");
+
 
 const nomeProfessor = document.getElementById("nomeProfessor");
 
-const turmaSelecionada = document.getElementById("turmaSelecionada");
-const professorSelecionado = document.getElementById("professorSelecionado");
+
+
+const professorGerenciar = document.getElementById("professorGerenciar");
+const turmaAdicionar = document.getElementById("turmaAdicionar");
+const btnAdicionarTurmaProfessor = document.getElementById("btnAdicionarTurmaProfessor");
+const listaTurmasProfessor = document.getElementById("listaTurmasProfessor");
+const mensagemTurmasProfessor = document.getElementById("mensagemTurmasProfessor");
 
 const listaProfessores = document.getElementById("listaProfessores");
 const cardsTurmas = document.getElementById("cardsTurmas");
@@ -21,6 +26,7 @@ let turmas = [];
 let professores = [];
 let alunos = [];
 let professorEmEdicao = null;
+let vinculosProfessores = [];
 
 function formatarData(data) {
     if (!data) return "-";
@@ -108,18 +114,23 @@ formNovaTurma.addEventListener("submit", async event => {
 
 // Carrega dados do banco
 async function carregarDados() {
-    const resultados = await Promise.all([
-        supabaseClient.from("turmas")
-            .select("id, nome, professor_id")
-            .order("nome"),
+    
+const resultados = await Promise.all([
+    supabaseClient.from("turmas")
+        .select("id, nome, professor_id")
+        .order("nome"),
 
-        supabaseClient.from("professores")
-            .select("id, nome, ativo")
-            .order("nome"),
+    supabaseClient.from("professores")
+        .select("id, nome, ativo")
+        .order("nome"),
 
-        supabaseClient.from("alunos")
-            .select("id, turma_id, ativo")
-    ]);
+    supabaseClient.from("alunos")
+        .select("id, turma_id, ativo"),
+
+    supabaseClient.from("professores_turmas")
+        .select("id, professor_id, turma_id, ativo")
+]);
+
 
     const erro = resultados.find(resultado => resultado.error);
 
@@ -132,26 +143,15 @@ async function carregarDados() {
     turmas = resultados[0].data || [];
     professores = resultados[1].data || [];
     alunos = resultados[2].data || [];
-
+vinculosProfessores = resultados[3].data || [];
     atualizarTela();
 }
 
-// Preenche o campo de turmas
-function carregarTurmas() {
-    turmaSelecionada.innerHTML =
-        '<option value="">Selecione uma turma</option>';
 
-    turmas.forEach(turma => {
-        const opcao = document.createElement("option");
-        opcao.value = turma.id;
-        opcao.textContent = turma.nome;
-        turmaSelecionada.appendChild(opcao);
-    });
-}
 
-// Preenche professores ativos
-function carregarProfessores() {
-    professorSelecionado.innerHTML =
+// Preenche os campos da nova seção
+function carregarGerenciamentoProfessores() {
+    professorGerenciar.innerHTML =
         '<option value="">Selecione um professor</option>';
 
     professores
@@ -160,8 +160,166 @@ function carregarProfessores() {
             const opcao = document.createElement("option");
             opcao.value = professor.id;
             opcao.textContent = professor.nome;
-            professorSelecionado.appendChild(opcao);
+            professorGerenciar.appendChild(opcao);
         });
+
+    turmaAdicionar.innerHTML =
+        '<option value="">Selecione uma turma</option>';
+
+    turmas.forEach(turma => {
+        const opcao = document.createElement("option");
+        opcao.value = turma.id;
+        opcao.textContent = turma.nome;
+        turmaAdicionar.appendChild(opcao);
+    });
+}
+
+// Exibe as turmas vinculadas ao professor selecionado
+function mostrarTurmasProfessor() {
+    listaTurmasProfessor.innerHTML = "";
+
+    const professorId = professorGerenciar.value;
+
+    if (!professorId) {
+        listaTurmasProfessor.textContent =
+            "Selecione um professor para visualizar suas turmas.";
+        return;
+    }
+
+    const vinculos = vinculosProfessores.filter(vinculo =>
+        vinculo.professor_id === professorId && vinculo.ativo
+    );
+
+    if (vinculos.length === 0) {
+        listaTurmasProfessor.textContent =
+            "Este professor ainda não possui turmas vinculadas.";
+        return;
+    }
+
+    const titulo = document.createElement("h4");
+    titulo.textContent = "Turmas vinculadas:";
+    listaTurmasProfessor.appendChild(titulo);
+
+    vinculos.forEach(vinculo => {
+        const turma = turmas.find(item =>
+            item.id === vinculo.turma_id
+        );
+
+        if (!turma) return;
+
+        const item = document.createElement("div");
+        item.className = "item-turma-professor";
+
+        const nome = document.createElement("span");
+        nome.textContent = turma.nome;
+
+        const botaoRemover = document.createElement("button");
+        botaoRemover.type = "button";
+        botaoRemover.textContent = "Remover";
+        botaoRemover.className = "remover";
+
+        botaoRemover.addEventListener("click", () =>
+            removerTurmaProfessor(vinculo.id, turma.nome)
+        );
+
+        item.append(nome, botaoRemover);
+        listaTurmasProfessor.appendChild(item);
+    });
+}
+
+
+// Adicionar turma ao professor
+async function adicionarTurmaProfessor() {
+    const professorId = professorGerenciar.value;
+    const turmaId = turmaAdicionar.value;
+
+    mensagemTurmasProfessor.textContent = "";
+
+    if (!professorId || !turmaId) {
+        mensagemTurmasProfessor.textContent =
+            "Selecione o professor e a turma.";
+        return;
+    }
+
+    const jaVinculado = vinculosProfessores.some(vinculo =>
+        vinculo.professor_id === professorId &&
+        vinculo.turma_id === turmaId &&
+        vinculo.ativo
+    );
+
+    if (jaVinculado) {
+        mensagemTurmasProfessor.textContent =
+            "Este professor já está vinculado a essa turma.";
+        return;
+    }
+
+    btnAdicionarTurmaProfessor.disabled = true;
+    mensagemTurmasProfessor.textContent = "Adicionando turma...";
+
+    try {
+        const { error } = await supabaseClient
+            .from("professores_turmas")
+            .insert({
+                professor_id: professorId,
+                turma_id: turmaId,
+                ativo: true
+            });
+
+        if (error) throw error;
+
+        mensagemTurmasProfessor.textContent =
+            "Turma adicionada com sucesso!";
+
+        mensagemTurmasProfessor.style.color = "#34734A";
+
+        turmaAdicionar.value = "";
+
+        await carregarDados();
+
+    } catch (error) {
+        console.error("Erro ao adicionar turma:", error);
+
+        mensagemTurmasProfessor.textContent =
+            "Não foi possível adicionar a turma: " + error.message;
+
+        mensagemTurmasProfessor.style.color = "#984D4D";
+
+    } finally {
+        btnAdicionarTurmaProfessor.disabled = false;
+    }
+}
+
+// Remover vínculo do professor com a turma
+async function removerTurmaProfessor(vinculoId, nomeTurma) {
+    const confirmar = confirm(
+        `Deseja remover o vínculo com a turma "${nomeTurma}"?`
+    );
+
+    if (!confirmar) return;
+
+    try {
+        const { error } = await supabaseClient
+            .from("professores_turmas")
+            .update({ ativo: false })
+            .eq("id", vinculoId);
+
+        if (error) throw error;
+
+        mensagemTurmasProfessor.textContent =
+            "Vínculo removido com sucesso!";
+
+        mensagemTurmasProfessor.style.color = "#34734A";
+
+        await carregarDados();
+
+    } catch (error) {
+        console.error("Erro ao remover vínculo:", error);
+
+        mensagemTurmasProfessor.textContent =
+            "Não foi possível remover o vínculo: " + error.message;
+
+        mensagemTurmasProfessor.style.color = "#984D4D";
+    }
 }
 
 // Cadastrar ou editar professor
@@ -269,34 +427,7 @@ async function alterarStatusProfessor(id) {
     await carregarDados();
 }
 
-// Definir professor responsável
-formResponsavel.addEventListener("submit", async event => {
-    event.preventDefault();
 
-    const turmaId = turmaSelecionada.value;
-    const professorId = professorSelecionado.value;
-
-    if (!turmaId || !professorId) {
-        alert("Selecione a turma e o professor.");
-        return;
-    }
-
-    const { error } = await supabaseClient
-        .from("turmas")
-        .update({ professor_id: professorId })
-        .eq("id", turmaId);
-
-    if (error) {
-        console.error("Erro ao definir responsável:", error);
-        alert("Não foi possível salvar o responsável: " + error.message);
-        return;
-    }
-
-    alert("Professor responsável definido com sucesso!");
-
-    formResponsavel.reset();
-    await carregarDados();
-});
 
 // Exibir professores
 function mostrarProfessores() {
@@ -480,8 +611,10 @@ function atualizarTela() {
 
     carregarTurmas();
     carregarProfessores();
+    carregarGerenciamentoProfessores();
     mostrarProfessores();
     mostrarTurmas();
+    mostrarTurmasProfessor();
 }
 
 // Inicialização
@@ -491,5 +624,10 @@ async function iniciarPagina() {
 
     await carregarDados();
 }
+professorGerenciar.addEventListener("change", mostrarTurmasProfessor);
+btnAdicionarTurmaProfessor.addEventListener(
+    "click",
+    adicionarTurmaProfessor
+);
 
 iniciarPagina();

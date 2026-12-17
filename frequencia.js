@@ -154,14 +154,43 @@ btnAbrir.addEventListener("click", async () => {
     mensagemChamada.textContent = "Abrindo chamada...";
 
     try {
-        const { error } = await supabaseClient
-            .from("chamadas")
-            .insert({
-                data_aula: obterDataLocal(),
-                aberta: true,
-                aberta_por: usuarioAtual.id,
-                aberta_em: new Date().toISOString()
-            });
+       const hoje = obterDataLocal();
+
+const { data: chamadaExistente, error: erroBusca } =
+    await supabaseClient
+        .from("chamadas")
+        .select("id, aberta")
+        .eq("data_aula", hoje)
+        .maybeSingle();
+
+if (erroBusca) throw erroBusca;
+
+let resultado;
+
+if (chamadaExistente) {
+    // Reabre a chamada que já existe
+    resultado = await supabaseClient
+        .from("chamadas")
+        .update({
+            aberta: true,
+            aberta_por: usuarioAtual.id,
+            aberta_em: new Date().toISOString(),
+            fechada_em: null
+        })
+        .eq("id", chamadaExistente.id);
+} else {
+    // Cria uma chamada nova quando ainda não existe
+    resultado = await supabaseClient
+        .from("chamadas")
+        .insert({
+            data_aula: hoje,
+            aberta: true,
+            aberta_por: usuarioAtual.id,
+            aberta_em: new Date().toISOString()
+        });
+}
+
+if (resultado.error) throw resultado.error;
 
         if (error) throw error;
 
