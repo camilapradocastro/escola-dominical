@@ -7,6 +7,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Escola Dominical | Igreja Metodista em São Roque</title>
+<!-- Configuração do aplicativo -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#984D4D">
+
+<!-- Compatibilidade com iPhone -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Escola Dominical">
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -70,6 +78,20 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-config.js"></script>
     <script src="script.js"></script>
-
+<script>
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+            navigator.serviceWorker.register(
+                "/escola-dominical/service-worker.js"
+            )
+            .then(() => {
+                console.log("Aplicativo preparado para instalação!");
+            })
+            .catch(error => {
+                console.error("Erro ao registrar aplicativo:", error);
+            });
+        });
+    }
+</script>
 </body>
 </html>
